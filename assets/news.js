@@ -211,7 +211,7 @@ window.HGN = (function () {
     app.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById('s-' + a.dataset.go).scrollIntoView({ behavior: 'smooth' }); }));
     const vz = document.getElementById('nvz'), t = (x.viz && x.viz.type) || 'none', SP = window.HGN_SPECIAL || {};
     try {
-      if (SP[x.id]) { SP[x.id](vz, x, { ro, cleanup: f => cleanup.push(f), fmt, esc }); const hd = document.querySelector('#s-scene .labhd span'); if (hd && SP[x.id].note) hd.textContent = SP[x.id].note; }
+      if (SP[x.id]) { SP[x.id](vz, x, { ro, cleanup: f => cleanup.push(f), fmt, esc }); const hd = document.querySelector('#s-scene .labhd span'); if (hd && SP[x.id].note) hd.textContent = SP[x.id].note; const h2 = document.querySelector('#s-scene .labhd h2'); if (h2 && SP[x.id].title) h2.textContent = '장면 · ' + SP[x.id].title; }
       else (V[t] || V.none)(vz, (x.viz && x.viz.data) || {}, x);
     } catch (err) { vz.innerHTML = '<p class="small">그림을 그리지 못했어요.</p>'; }
     // thread: this month on a mini timeline with its links
