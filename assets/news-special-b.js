@@ -33,7 +33,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
 .hgb-run{position:absolute;top:0;bottom:0;left:0;border-radius:10px;background:var(--bg3)}
 .hgb-lane.hi .hgb-run{background:color-mix(in srgb,var(--blue) 22%,transparent)}
 .hgb-dot{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--ink2);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700}
-.hgb-lane.hi .hgb-dot{background:var(--blue);color:#fff}
+.hgb-lane.hi .hgb-dot{background:var(--blueb);color:#fff}
 .hgb-fin{position:absolute;right:-1px;top:-5px;bottom:-5px;width:3px;background:var(--ink);border-radius:2px}
 .hgb-cp{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);opacity:.2;transition:opacity .3s}
 .hgb-cp.on{opacity:.9}

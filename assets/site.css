@@ -376,3 +376,24 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--
 .nheadart{margin:12px 0 4px;border-radius:20px;overflow:hidden;max-height:300px}
 .nheadart svg{display:block;width:100%;height:auto}
 @media(min-width:900px){.nheadart{float:right;width:340px;margin:6px 0 12px 24px}.nart .depth{clear:both}}
+/* LLM News QA fixes: stats in a row, phone layout for river/timeline/flow, calm dark surfaces */
+.nhero .stat{display:flex;gap:28px}
+.nart .field{background:light-dark(var(--ink),var(--bg3));color:light-dark(var(--bg),var(--ink))}
+.nart .field p{color:light-dark(color-mix(in srgb,var(--bg) 82%,var(--ink)),color-mix(in srgb,var(--ink) 85%,var(--bg3)))}
+.nart .field .k{color:light-dark(color-mix(in srgb,var(--blue) 60%,var(--bg)),var(--blue))}
+.nart .field .nq.sm{color:light-dark(color-mix(in srgb,var(--bg) 92%,var(--ink)),var(--ink))}
+.nart .field .nq.sm cite{color:light-dark(color-mix(in srgb,var(--bg) 65%,var(--ink)),var(--ink2))}
+@media(max-width:600px){
+  #nriver{height:270px!important}
+  #nrctl{gap:6px}#nrctl button{padding:0 12px;font-size:15px}
+  .nhero .stat{gap:22px}.nhero .stat b{font-size:28px}
+  .ntle{grid-template-columns:5.6em 10px minmax(0,1fr);gap:8px;padding:8px}
+  .nflow{flex-direction:column;align-items:stretch;gap:4px}
+  .nfa{align-self:center;transform:rotate(90deg);line-height:1}
+}
+/* .row/.seg display rules beat the hidden attribute: keep river controls out of calendar view */
+#nrctl[hidden],#ncal[hidden],.mapbar .seg[hidden]{display:none}
+.ncal tbody th,.ncal thead th:first-child{position:sticky;left:0;z-index:1;background:var(--bg2)}
+/* header art: never crop; cap width so it stays short on phones and tablets */
+.nheadart{max-height:none}
+@media(max-width:899px){.nheadart{max-width:480px}}

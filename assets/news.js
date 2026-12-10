@@ -106,7 +106,8 @@ window.HGN = (function () {
     const pts = (d.points || []).map(p => ({ t: +new Date(p.t), v: +p.value, name: p.name })).filter(p => !isNaN(p.t) && p.v > 0).sort((a, b) => a.t - b.t); if (pts.length < 1) return V.none(el);
     const box = svgBox(el, 300, (W, H) => {
       const L = 54, R = 16, T = 18, B = 34, t0 = pts[0].t, t1 = pts[pts.length - 1].t + 1, vs = pts.map(p => p.v);
-      const lo = logY ? Math.log10(Math.min(...vs)) - .2 : 0, hi = logY ? Math.log10(Math.max(...vs)) + .2 : Math.max(...vs) * 1.1;
+      const nice = m => { const s0 = m / 4, p = 10 ** Math.floor(Math.log10(s0)), q = s0 / p; return 4 * p * (q <= 1 ? 1 : q <= 2 ? 2 : q <= 2.5 ? 2.5 : q <= 5 ? 5 : 10); };
+      const lo = logY ? Math.log10(Math.min(...vs)) - .2 : 0, hi = logY ? Math.log10(Math.max(...vs)) + .2 : nice(Math.max(...vs) * 1.05);
       const sx = t => L + (t - t0) / (t1 - t0) * (W - L - R), sy = v => T + (1 - ((logY ? Math.log10(v) : v) - lo) / (hi - lo)) * (H - T - B);
       let g = ''; for (let k = 0; k <= 4; k++) { const vv = logY ? 10 ** (lo + (hi - lo) * k / 4) : hi * k / 4, y = sy(vv); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--ink2)">${fmt(vv)}</text>`; }
       const path = pts.map((p, i) => `${i ? 'L' : 'M'}${sx(p.t).toFixed(1)} ${sy(p.v).toFixed(1)}`).join('');

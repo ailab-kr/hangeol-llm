@@ -21,8 +21,8 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
 .hga-stat{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:2px 0}
 .hga-stat b{font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .hga-key{transition:background .35s,color .35s}
-.hga-key.on{background:var(--ink);color:var(--bg)}
-.hga-key.on .small{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.hga-key.on{background:light-dark(var(--ink),var(--bg3));color:light-dark(var(--bg),var(--ink))}
+.hga-key.on .small{color:light-dark(color-mix(in srgb,var(--bg) 70%,var(--ink)),var(--ink2))}
 .hga-src{font-size:13px;color:var(--ink2);overflow-wrap:anywhere;margin:0}
 .hga-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hga-in input{flex:1 1 260px;font:inherit;min-height:46px;padding:0 14px;border-radius:12px;border:0;background:var(--bg);color:var(--ink)}
