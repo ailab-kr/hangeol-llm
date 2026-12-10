@@ -368,3 +368,11 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--
 .nthemes{display:grid;gap:14px}.nth{background:var(--bg2);border-radius:18px;padding:20px 22px}.nth .no{font:600 13px var(--mono);color:var(--blue)}.nth h2{margin:6px 0 8px}
 @media(max-width:760px){.nhero{grid-template-columns:minmax(0,1fr)}.nhead{grid-template-columns:minmax(0,1fr)}.nym{justify-self:start;display:flex;gap:8px;align-items:baseline;padding:8px 14px}.nctx,.nctx.three,.nprevnext{grid-template-columns:minmax(0,1fr)}.nbar{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}}
 .nhero .stat{flex-wrap:nowrap}
+
+/* glossary + news art */
+.gi.hasart{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.giart{display:block;border-radius:12px;overflow:hidden}.giart svg{display:block;width:100%;height:auto}
+.gi:hover .lvsvg .mv-x{transform:translateX(8px)}.gi:hover .lvsvg .mv-r{transform:rotate(-6deg)}.gi:hover .lvsvg .mv-pulse{transform:scale(1.05)}.gi:hover .lvsvg .mv-roll{transform:translate(4px,6px) rotate(90deg)}.gi:hover .lvsvg .mv-flag{transform:translateY(-4px)}.gi:hover .lvsvg .mv-spin{transform:rotate(120deg)}
+.nheadart{margin:12px 0 4px;border-radius:20px;overflow:hidden;max-height:300px}
+.nheadart svg{display:block;width:100%;height:auto}
+@media(min-width:900px){.nheadart{float:right;width:340px;margin:6px 0 12px 24px}.nart .depth{clear:both}}

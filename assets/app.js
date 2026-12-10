@@ -200,7 +200,7 @@ function vGlossary() {
   const render = () => {
     const k = q.value.trim().toLowerCase();
     const items = HG.glossary.filter(g => !k || (g[0] + g[1] + g[2]).toLowerCase().includes(k)).sort((a, b) => a[0].localeCompare(b[0], 'ko'));
-    list.innerHTML = items.map(g => { const l = byId[g[3]]; return `<div class="gi"><b>${esc(g[0])}</b><span class="en">${esc(g[1])}</span><p>${esc(g[2])}</p>${l ? `<a href="#${l.id}">${l.lv.id}-${l.i + 1} ${esc(l.title)}에서 배워요</a>` : ''}</div>`; }).join('');
+    list.innerHTML = items.map(g => { const l = byId[g[3]]; const art = l && window.HG_LART && HG_LART[l.id] ? `<a class="giart" href="#${l.id}" tabindex="-1" aria-hidden="true">${HG_LART[l.id]()}</a>` : ''; return `<div class="gi${art ? ' hasart' : ''}">${art}<div class="gtx"><b>${esc(g[0])}</b><span class="en">${esc(g[1])}</span><p>${esc(g[2])}</p>${l ? `<a href="#${l.id}">${l.lv.id}-${l.i + 1} ${esc(l.title)}에서 배워요</a>` : ''}</div></div>`; }).join('');
     $('#gn').textContent = items.length ? `${items.length}개 용어` : '찾는 용어가 없어요. 다른 말로 찾아보세요.';
   };
   q.addEventListener('input', render); render();

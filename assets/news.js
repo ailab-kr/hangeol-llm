@@ -178,7 +178,7 @@ window.HGN = (function () {
     const list = () => {
       const k = q.trim().toLowerCase(), f = N.filter(x => (!cat || x.category === cat) && (!k || (x.title + x.headline + (x.what || []).join(' ')).toLowerCase().includes(k)));
       document.getElementById('neras').innerHTML = ERAS.map(e => { const xs = f.filter(x => x.era === e.id); if (!xs.length) return ''; return `<div class="lvsec"><div class="lvhead"><span class="chip"><i>${ERAS.indexOf(e) + 1}</i>시대</span><h2>${esc(e.name)}</h2><p>${esc(e.q)}</p><p class="small">${xs[0].id.replace('-', '.')} ~ ${xs[xs.length - 1].id.replace('-', '.')} · ${xs.length}장면</p></div>
-        <div class="lessons">${xs.map(x => `<a class="lc" href="#n-${x.id}"><span class="no">${x.id.replace('-', '.')} · ${esc(CAT[x.category] || x.category || '')}</span><b>${esc(x.title)}</b><span class="small">${esc(x.headline || '')}</span></a>`).join('')}</div></div>`; }).join('') || '<p class="small">찾는 장면이 없어요.</p>';
+        <div class="lessons">${xs.map(x => `<a class="lc" href="#n-${x.id}">${(window.HGN_ART || {})[x.id] ? `<span class="lcart">${HGN_ART[x.id]()}</span>` : ''}<span class="no">${x.id.replace('-', '.')} · ${esc(CAT[x.category] || x.category || '')}</span><b>${esc(x.title)}</b><span class="small">${esc(x.headline || '')}</span></a>`).join('')}</div></div>`; }).join('') || '<p class="small">찾는 장면이 없어요.</p>';
     };
     document.getElementById('nq').addEventListener('input', e => { q = e.target.value; list(); });
     document.querySelectorAll('#ncat button').forEach(b => b.addEventListener('click', () => { cat = b.dataset.c; document.querySelectorAll('#ncat button').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); }));
@@ -193,7 +193,7 @@ window.HGN = (function () {
     const LES = window.HG_LESSON_TITLE || {};
     app.innerHTML = `<div class="wrap" style="padding-top:22px"><article class="nart">
       <div class="crumb"><a href="#news">LLM News</a><span>›</span><a href="#news">${esc(e.name)}</a><span>›</span><span>${y}년 ${MON(m)}</span></div>
-      <header class="nhead"><div class="nym"><b>${y}</b><span>${+m}월</span></div><div><h1>${esc(x.title)}</h1><p class="q" style="font-size:20px;color:var(--ink2);margin:10px 0 12px">${esc(x.headline || '')}</p>
+      ${(window.HGN_ART || {})[x.id] ? `<div class="nheadart">${HGN_ART[x.id]()}</div>` : ''}<header class="nhead"><div class="nym"><b>${y}</b><span>${+m}월</span></div><div><h1>${esc(x.title)}</h1><p class="q" style="font-size:20px;color:var(--ink2);margin:10px 0 12px">${esc(x.headline || '')}</p>
         <div class="lmeta"><span class="tag">${esc(CAT[x.category] || x.category || '')}</span><span class="tag">${esc(e.name)}</span>${x.confidence === 'medium' ? '<span class="tag">출처 일부 제한</span>' : ''}${x.date ? `<span class="tag">${esc(x.date)}</span>` : ''}</div></div></header>
       <nav class="depth" aria-label="이 장면의 순서">${[['scene', '장면', '직접 보기'], ['what', '사실', '무슨 일이'], ['why', '인사이트', '왜 중요했나'], ['ctx', '맥락', '흐름 속에서'], ['ahead', '방향', '앞으로']].map((s, k) => `<a href="#n-${id}" data-go="${s[0]}"><b>${k + 1}</b><span>${s[1]}<small>${s[2]}</small></span></a>`).join('')}</nav>
       <section class="lab nscene" id="s-scene"><div class="labhd"><h2>장면 · ${esc((x.viz && x.viz.title) || x.title)}</h2><span>${x.viz && x.viz.type === 'board' ? '단순화한 예시' : '출처의 숫자로 그린 그림'}</span></div><div class="labin"><div id="nvz"></div></div></section>
