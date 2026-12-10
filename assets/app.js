@@ -227,8 +227,9 @@ function setBar() { $('#pbar').style.width = (doneCount() / all.length * 100) + 
 function route() {
   cleanups.forEach(f => f()); cleanups = [];
   const h = location.hash.slice(1);
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (h.startsWith('map') ? 'map' : h)));
-  if (/^l-\d-\d+$/.test(h)) vLesson(h);
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (h.startsWith('map') ? 'map' : /^(news|n-)/.test(h) ? 'news' : h)));
+  if (window.HGN && HGN.test(h)) { window.HG_LESSON_TITLE = Object.fromEntries(all.map(l => [l.id, `${l.lv.id}-${l.i + 1} ${l.title}`])); HGN.route(h, app); }
+  else if (/^l-\d-\d+$/.test(h)) vLesson(h);
   else if (h === 'map' || /^map-\d$/.test(h)) vMap(h.length > 3 ? h : null);
   else if (h === 'glossary') vGlossary();
   else if (h === 'progress') vProgress();
