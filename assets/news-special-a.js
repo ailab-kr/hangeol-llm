@@ -46,7 +46,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
 .hga-toks span.on{background:var(--ink);color:var(--bg)}
 .hga-toks span.now{background:var(--blueb);color:#fff}
 .hga-toks i{font-style:normal;color:var(--ink2);font-size:13px}
-.hga-pr{font:14px/1.65 var(--mono);background:var(--bg);border-radius:14px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:9em;margin:0}
+.hga-pr{font:14px/1.65 var(--mono);background:var(--bg);border:0;border-radius:14px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:9em;margin:0}
 .hga-pr .d{color:var(--ink2)}
 .hga-pr .e{display:block;color:var(--ink2)}
 .hga-pr .e.new{animation:hgaIn .45s both}
@@ -77,7 +77,9 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
 .hga-ms div b{display:block;font-size:13px;color:var(--ink2);font-weight:600}
 .hga-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);align-items:center}
 .hga-leg i{display:inline-block;width:22px;height:0;border-top:3px solid var(--blue);vertical-align:middle;margin-right:5px}
+.hga .seg{flex-wrap:wrap;max-width:100%}
 @media(max-width:760px){.hga-go,.hga-att,.hga-two{grid-template-columns:minmax(0,1fr)}.hga-stat b{font-size:26px}}
+@media(max-width:520px){.hga .seg{border-radius:18px}.hga .seg button{padding:0 10px;font-size:14px}.hga-bp{padding:8px}.hga-bp .c button{max-width:6.5em;padding:0 9px}.hga-bp .c span{max-width:7.5em;font-size:14px}.hga-bar{grid-template-columns:4em minmax(0,1fr) 3.8em}.hga-big{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.hga *{animation:none!important;transition:none!important}}`;
   const style = () => { if (document.getElementById('hga-css')) return; const s = document.createElement('style'); s.id = 'hga-css'; s.textContent = CSS; document.head.appendChild(s); };
   /* rAF loop tied to the element's life; fn(dt) returning false stops it */
@@ -301,7 +303,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
       const n = toks.length, Hh = n * ROW - 4, W = 100, y = i => i * ROW + 22;
       svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.setAttribute('preserveAspectRatio', 'none'); svg.style.height = Hh + 'px';
       const hs = multi ? [0, 1, 2] : [head]; let o = '';
-      hs.forEach(h => A[h][sel].w.forEach((w, j) => { if (w < 0.02) return; o += `<path d="M0 ${y(sel)} C${W * .5} ${y(sel)} ${W * .5} ${y(j)} ${W} ${y(j)}" fill="none" stroke="${HC[h]}" stroke-width="${(1 + 11 * w).toFixed(1)}" stroke-opacity="${(.25 + .75 * w).toFixed(2)}" vector-effect="non-scaling-stroke"${multi && h === 1 ? ' stroke-dasharray="6 5"' : ''}/>`; }));
+      hs.forEach(h => A[h][sel].w.forEach((w, j) => { if (w < 0.02) return; o += `<path d="M0 ${y(sel)} C${W * .5} ${y(sel)} ${W * .5} ${y(j)} ${W} ${y(j)}" fill="none" stroke="${multi ? HC[h] : 'var(--blue)'}" stroke-width="${(1 + 11 * w).toFixed(1)}" stroke-opacity="${(.25 + .75 * w).toFixed(2)}" vector-effect="non-scaling-stroke"${multi && h === 1 ? ' stroke-dasharray="6 5"' : ''}/>`; }));
       svg.innerHTML = o;
       const w0 = A[multi ? 0 : head][sel].w;
       Rr.innerHTML = toks.map((t, j) => `<span>${esc(t.w)}${multi ? '' : ` <small>${Math.round(w0[j] * 100)}%</small>`}</span>`).join('');
@@ -406,6 +408,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
       <div class="hga-two"><div class="hga-plot"><svg aria-hidden="true"></svg></div>
         <div class="hga-side"><div class="hga-p"><div class="small">예측 손실 (다음 토큰 오차, nats)</div><div class="hga-big" data-L></div><p class="small" data-why style="margin-top:6px"></p></div>
           <div class="hga-p" data-ctl></div></div></div>
+      <p class="small" data-lg style="margin:-4px 0 0"></p>
       <div class="hga-ctl" data-pre></div>
       <p class="hga-src">공식과 상수는 논문 요약 절(1.2)의 값 그대로예요: 지수 αN ${aN}, αD ${aD}, αC ${aC}, 상수 Nc 8.8×10¹³, Dc 5.4×10¹³ 토큰, Cc 3.1×10⁸ PF-일. 논문이 직접 실험한 모델은 ${nMin}~${esc(api.fmt(nMax))} 파라미터예요. 그 밖은 선을 연장한 외삽이고, 실제 모델 표시는 전체 파라미터 수라 논문의 ‘임베딩 제외’ 기준과 조금 달라요.</p></div>`;
     const $ = s => el.querySelector(s), plot = el.querySelector('.hga-plot'), svg = plot.querySelector('svg');
@@ -419,7 +422,8 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
     };
     const render = () => {
       const W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
-      const Lm = 40, Rm = 12, Tm = 14, Bm = 30, nd = mode === 'nd', x0 = nd ? 3 : -8, x1 = nd ? 12 : 4, y0 = Math.log(1.4), y1 = Math.log(8);
+      $('[data-lg]').textContent = mode === 'nd' ? '파란 선: 지금 고른 데이터 D · 회색 선: D = 10⁸~10¹² 토큰 · 점선: 데이터가 무한할 때 · 회색 칸: 논문이 실험한 범위' : '파란 선: 최적으로 배분한 계산량에 따른 손실 (로그-로그 그래프)';
+      const Lm = 40, Rm = 12, Tm = 14, Bm = 30, nd = mode === 'nd', x0 = nd ? 2.5 : -8, x1 = nd ? 12 : 4, y0 = Math.log(1.4), y1 = Math.log(8);
       const sx = v => Lm + (v - x0) / (x1 - x0) * (W - Lm - Rm), sy = L => Tm + (1 - (Math.log(L) - y0) / (y1 - y0)) * (H - Tm - Bm), cl = L => Math.max(1.4, Math.min(8, L));
       let o = '';
       [1.5, 2, 3, 4, 6, 8].forEach(L => { o += `<line x1="${Lm}" x2="${W - Rm}" y1="${sy(L)}" y2="${sy(L)}" stroke="var(--line)"/><text x="${Lm - 5}" y="${sy(L) + 4}" font-size="11" text-anchor="end" fill="var(--ink2)">${L}</text>`; });
@@ -430,9 +434,8 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
         [8, 9, 10, 11, 12].forEach(dd => { o += `<path d="${path(v => LND(10 ** v, 10 ** dd))}" fill="none" stroke="var(--ink2)" stroke-width="1" opacity=".35"/>`; });
         o += `<path d="${path(v => Math.pow(Nc / 10 ** v, aN))}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>`;
         o += `<path d="${path(v => LND(10 ** v, 10 ** lD))}" fill="none" stroke="var(--blue)" stroke-width="3.5"/>`;
-        models.forEach((m, i) => { const X = sx(Math.log10(m.value)); o += `<line x1="${X}" x2="${X}" y1="${Tm + 22}" y2="${H - Bm}" stroke="var(--ink)" opacity=".25"/><text x="${X - 4}" y="${H - Bm - 8 - i * 15}" font-size="11" font-weight="600" text-anchor="end" fill="var(--ink)">${esc(m.name)}</text>`; });
+        models.forEach((m, i) => { const X = sx(Math.log10(m.value)), ty = Tm + 34 + i * 15; o += `<line x1="${X}" x2="${X}" y1="${ty + 4}" y2="${H - Bm}" stroke="var(--ink)" opacity=".22"/><text x="${X - 4}" y="${ty}" font-size="11" font-weight="600" text-anchor="end" fill="var(--ink)">${esc(m.name)}</text>`; });
         const L = LND(10 ** lN, 10 ** lD); o += `<circle cx="${sx(lN)}" cy="${sy(cl(L))}" r="7" fill="var(--blue)" stroke="var(--bg)" stroke-width="3"/>`;
-        o += `<text x="${W - Rm}" y="${sy(cl(Math.pow(Nc / 1e12, aN))) - 8}" font-size="11" text-anchor="end" fill="var(--ink2)">데이터 무한대(점선)</text>`;
       } else {
         o += `<path d="${path(v => LC(10 ** v))}" fill="none" stroke="var(--blue)" stroke-width="3.5"/>`;
         const L = LC(10 ** lC); o += `<circle cx="${sx(lC)}" cy="${sy(cl(L))}" r="7" fill="var(--blue)" stroke="var(--bg)" stroke-width="3"/>`;
@@ -505,3 +508,5 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
   };
   SP['2020-05'].note = '점수는 논문 표 값 · 프롬프트는 단순화한 예시';
 })();
+
+(function(){ const S = window.HGN_SPECIAL || {}; const T = {'2016-03':'실제 기보로 보는 37수와 78수','2017-06':'한꺼번에 보는 어텐션','2017-10':'스스로 두며 강해지는 속도','2020-01':'크기·데이터·계산과 손실의 법칙','2020-05':'예시 몇 개로 달라지는 정답률'}; for (const k in T) if (S[k] && !S[k].title) S[k].title = T[k]; })();
