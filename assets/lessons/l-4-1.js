@@ -66,14 +66,14 @@
         </div>
         <div><div class="bigl">같은 뜻, 다른 언어 (위의 한국어·영어 예시 문장)</div>
           <div class="scroll"><table id="cp41"><thead><tr><th>조각 사전</th><th class="n">한국어</th><th class="n">영어</th><th class="n">한국어 ÷ 영어</th></tr></thead><tbody></tbody></table></div></div>
-        <p class="small" style="margin:0">␣ 표시는 띄어쓰기예요. 점선 테두리 조각은 사전에 없는 글자를 바이트(컴퓨터가 글자를 저장하는 숫자) 단위로 쪼갠 것이에요. 조각 사전은 이 실험을 위해 손으로 만든 몇백 개짜리 예시예요. 실제 토크나이저는 조각이 수만~수십만 개예요.</p>
+        <p class="small" style="margin:0">␣ 표시는 띄어쓰기예요. 연한 빨간색 조각은 사전에 없는 글자를 바이트(컴퓨터가 글자를 저장하는 숫자) 단위로 쪼갠 것이에요. 조각 사전은 이 실험을 위해 손으로 만든 몇백 개짜리 예시예요. 실제 토크나이저는 조각이 수만~수십만 개예요.</p>
       </div>`;
       const q = s => el.querySelector(s), tx = q('#tx41');
       let voc = 'en', touched = false;
       tx.value = PRE[0][1];
       const chip = (txt, i, bytes) => {
         const s = document.createElement('span');
-        s.style.cssText = `display:inline-block;padding:2px 7px;margin:0 3px 5px 0;border-radius:7px;font-size:16px;line-height:1.5;white-space:pre;color:var(--ink);background:${bytes ? 'var(--bg)' : COL[i % 4]};${bytes ? 'border:1.5px dashed var(--cor);font-family:var(--mono);font-size:13px' : 'border:1.5px solid transparent'}`;
+        s.style.cssText = `display:inline-block;padding:2px 7px;margin:0 3px 5px 0;border-radius:7px;font-size:16px;line-height:1.5;white-space:pre;color:var(--ink);background:${bytes ? 'color-mix(in srgb,var(--cor) 14%,var(--bg))' : COL[i % 4]};${bytes ? 'font-family:var(--mono);font-size:13px' : ''}`;
         if (!bytes && txt.startsWith('▁')) { const m = document.createElement('span'); m.textContent = '␣'; m.style.cssText = 'color:var(--ink2);opacity:.7'; s.appendChild(m); txt = txt.slice(1); }
         s.appendChild(document.createTextNode(bytes ? txt : txt === ' ' ? '␣' : txt === '\n' ? '↵' : txt));
         return s;

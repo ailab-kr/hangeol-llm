@@ -163,7 +163,7 @@
             g += `<rect x="${x}" y="${sy(c.ram)}" width="${cw}" height="${sy(0) - sy(c.ram)}" rx="3" fill="${RAMC}"/><text x="${x + cw / 2}" y="${sy(c.ram) - 8}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${f1(c.ram)}GB</text><text x="${x + cw / 2}" y="${H - 12}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink2)">컴퓨터 RAM</text>`;
           }
         }
-        g += `<text x="12" y="${sy(SAFE) - 5}" font-size="12" fill="var(--ink2)">안전선 15GB</text>`;
+        g += `<text x="12" y="${sy(SAFE) - 5}" font-size="12" font-weight="600" fill="var(--ink2)" stroke="var(--bg2)" stroke-width="3" paint-order="stroke">안전선 15GB</text>`;
         svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
       };
       const paint = () => { if (view === 3 && T3) { svg.style.display = 'none'; $('#g54').hidden = false; kick(); } else { svg.style.display = ''; $('#g54').hidden = true; draw2(); } };

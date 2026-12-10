@@ -69,9 +69,9 @@
           <div style="${pane}">
             <div class="row" style="justify-content:space-between;align-items:baseline"><b id="lt65">L-1의 신뢰 단계</b><span class="small" id="sh65"></span></div>
             <svg viewBox="0 0 400 200" role="img" aria-label="교훈의 신뢰 단계 계단" style="width:100%;height:auto;display:block;margin-top:6px">
-              ${CONF.map((c, i) => { const h = 48 + i * 36, x = 6 + i * 98; return `<rect id="sr65-${i}" x="${x}" y="${190 - h}" width="92" height="${h}" rx="10" fill="var(--bg2)" style="transition:fill .35s"/><text id="sx65-${i}" x="${x + 46}" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink2)">${c}</text>`; }).join('')}
-              <g id="gh65" opacity="0" style="transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s"><circle r="7" fill="var(--ink2)"/><text x="0" y="-12" text-anchor="middle" font-size="12" fill="var(--ink2)" style="text-decoration:line-through">L-1</text></g>
-              <g id="mk65" style="transition:transform .5s cubic-bezier(.2,.7,.2,1)"><circle r="12" fill="var(--blue)"/><text id="mt65" x="0" y="-18" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">L-1</text></g>
+              ${CONF.map((c, i) => { const h = 48 + i * 36, x = 6 + i * 98; return `<rect id="sr65-${i}" x="${x}" y="${190 - h}" width="92" height="${h}" rx="10" fill="var(--bg2)" style="transition:fill .35s"/><text id="sx65-${i}" x="${x + 46}" y="182" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink2)">${c}</text>`; }).join('')}
+              <g id="gh65" opacity="0" style="transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s"><circle r="7" fill="var(--ink2)"/><text x="0" y="-13" text-anchor="middle" font-size="15" fill="var(--ink2)" style="text-decoration:line-through">L-1</text></g>
+              <g id="mk65" style="transition:transform .5s cubic-bezier(.2,.7,.2,1)"><circle r="12" fill="var(--blue)"/><text id="mt65" x="0" y="-19" text-anchor="middle" font-size="17" font-weight="700" fill="var(--blue)">L-1</text></g>
             </svg>
             <div class="row" style="align-items:flex-end;gap:18px;margin-top:8px"><div><div class="bigl">교훈 강도</div><div class="big" id="sg65">0</div></div><p id="wy65" class="small" style="margin:0;flex:1 1 180px;color:var(--ink)"></p></div>
           </div>

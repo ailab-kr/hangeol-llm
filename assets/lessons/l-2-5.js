@@ -8,7 +8,7 @@
   story: {
     html: `<p>영어 단어 "abandon"을 외워야 해요. 친구 A는 긴 지문 속에서 이 단어를 <b>딱 한 번</b> 읽고 넘어갔어요. 친구 B는 뜻 맞히기, 빈칸 채우기, 예문 만들기로 <b>여러 번, 여러 모양으로</b> 만났어요.</p>
     <p style="margin:0">시험에서 누가 더 잘 떠올릴까요? 그런데 B의 단어장에 뜻이 <b>틀리게 적혀</b> 있었다면요? 많이 반복한 만큼 틀린 뜻을 단단히 외우겠죠. 모델도 자료가 가르치는 대로, 틀린 것까지 그대로 배워요.</p>`,
-    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="12" y="20" width="88" height="124" rx="10" fill="#fff" stroke="#14171f" stroke-width="3"/><path d="M24 42h64M24 56h58M24 70h64M24 84h50M24 98h64M24 112h40" stroke="#c4cbe0" stroke-width="5" stroke-linecap="round"/><rect x="50" y="66" width="30" height="9" rx="3" fill="#f5c542"/>${[0, 1, 2, 3].map(i => `<rect x="${120 + (i % 2) * 46}" y="${22 + Math.floor(i / 2) * 62}" width="40" height="54" rx="8" fill="${i === 3 ? '#ffe1dd' : '#fff'}" stroke="${i === 3 ? '#e5484d' : '#14171f'}" stroke-width="3"/><rect x="${128 + (i % 2) * 46}" y="${40 + Math.floor(i / 2) * 62}" width="24" height="9" rx="3" fill="${i === 3 ? '#e5484d' : '#f5c542'}"/>`).join('')}<path d="M174 92l12 12M186 92l-12 12" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><text x="56" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">한 번</text><text x="163" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">여러 모양</text></svg>`
+    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="12" y="20" width="88" height="124" rx="10" fill="#fff" stroke="#14171f" stroke-width="3"/><path d="M24 42h64M24 56h58M24 70h64M24 84h50M24 98h64M24 112h40" stroke="#c4cbe0" stroke-width="5" stroke-linecap="round"/><rect x="50" y="66" width="30" height="9" rx="3" fill="#f5c542"/>${[0, 1, 2, 3].map(i => `<rect x="${120 + (i % 2) * 46}" y="${22 + Math.floor(i / 2) * 62}" width="40" height="54" rx="8" fill="${i === 3 ? '#ffe1dd' : '#fff'}" stroke="${i === 3 ? '#e5484d' : '#14171f'}" stroke-width="3"/><rect x="${128 + (i % 2) * 46}" y="${40 + Math.floor(i / 2) * 62}" width="24" height="9" rx="3" fill="${i === 3 ? '#e5484d' : '#f5c542'}"/>`).join('')}<path d="M174 92l12 12M186 92l-12 12" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><text x="56" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">한 번</text><text x="163" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">여러 모양</text></svg>`
   },
   concept: [
     { h: '쓰레기를 넣으면 쓰레기가 나온다', html: `<p>모델은 학습 자료의 [[손실]]을 줄이도록 파라미터를 고칠 뿐이에요. 자료가 맞는지 틀린지 스스로 따지지 않아요. 그래서 자료에 틀린 사실이 있으면 틀린 사실을, 이상한 말투가 있으면 그 말투를 배워요.</p>
@@ -52,7 +52,7 @@
       el.innerHTML = `<div class="labgrid"><div>
         <div class="small" id="gen25" style="min-height:1.5em;margin-bottom:6px"></div>
         <div class="fig" id="p25" style="min-height:300px"><svg role="img" aria-label="학교 규칙 12개와 각 규칙의 공부 문항, 기억 막대"></svg></div>
-        <p class="small" style="margin:8px 0 0">칸 글자: <b>정</b> 정확히 · <b>막</b> 막연하게 · <b>빈</b> 빈칸 · <b>키</b> 키워드 · <b>긴</b> 긴 문장 속. 빨간 칸은 틀린 문항, 흐린 점선 칸은 필터가 지운 문항, 초록 막대는 시험에서 떠올릴 확률(모형)이에요.</p></div>
+        <p class="small" style="margin:8px 0 0">칸 글자: <b>정</b> 정확히 · <b>막</b> 막연하게 · <b>빈</b> 빈칸 · <b>키</b> 키워드 · <b>긴</b> 긴 문장 속. 빨간 칸은 틀린 문항, 흐린 회색 칸은 필터가 지운 문항, 연한 빨간 카드는 문항이 하나도 남지 않은 사실, 초록 막대는 시험에서 떠올릴 확률(모형)이에요.</p></div>
         <div class="ctrls">
           <div><div class="small" style="font-weight:600;color:var(--ink);margin-bottom:6px" id="rl25">공부 자료 레시피 고르기 (모두 48문항)</div>
           <div role="group" aria-labelledby="rl25" style="display:flex;flex-direction:column;gap:8px">${Object.keys(R).map(k => `<button data-r="${k}" aria-pressed="false" style="justify-content:flex-start;text-align:left;border-radius:12px;padding:8px 14px;line-height:1.4">${R[k].name}</button>`).join('')}</div></div>
@@ -72,13 +72,13 @@
         F.forEach((name, f) => {
           const x = (f % cols) * (cw + gap), y = Math.floor(f / cols) * (ch + gap), o = res && res.per[f], its = r ? r.items.filter(it => it.f === f) : [];
           const covered = o && o.its.some(it => !it.bad);
-          s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="10" fill="var(--bg2)" stroke="${r && !covered ? 'var(--cor)' : 'var(--line)'}" stroke-width="1.5" ${r && !covered ? 'stroke-dasharray="5 4"' : ''}/>`;
+          s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="10" fill="${r && !covered ? 'color-mix(in srgb,var(--cor) 13%,var(--bg2))' : 'var(--bg2)'}"/>`;
           s += `<text x="${x + 10}" y="${y + 21}" font-size="${fs}" font-weight="700" fill="var(--ink)">${name}</text>`;
           if (r && !its.length) s += `<text x="${x + 10}" y="${y + 48}" font-size="12" fill="var(--cor)">문항 없음</text>`;
           its.forEach((it, j) => {
             const gone = r.filter && (it.bad || it.unv), col = it.bad ? 'var(--cor)' : it.k === 'L' ? 'var(--ink2)' : 'var(--blue)';
             const bw = it.k === 'L' ? Math.min(cw - 20, 70) : Math.min(22, (cw - 20 - 9) / 4), bx = x + 10 + j * (bw + 3), by = y + 32;
-            s += `<g opacity="${gone ? 0.35 : 1}"><rect x="${bx}" y="${by}" width="${bw}" height="22" rx="5" fill="${gone ? 'none' : col}" stroke="${col}" stroke-width="1.5" ${gone ? 'stroke-dasharray="3 2"' : ''}/><text x="${bx + bw / 2}" y="${by + 15.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${gone ? col : '#fff'}">${FORM[it.k][0]}</text>${it.bad ? `<path d="M${bx + bw - 7} ${by - 5}l8 8M${bx + bw + 1} ${by - 5}l-8 8" stroke="var(--cor)" stroke-width="2.5" stroke-linecap="round"/>` : ''}</g>`;
+            s += `<g opacity="${gone ? 0.35 : 1}"><rect x="${bx}" y="${by}" width="${bw}" height="22" rx="5" fill="${gone ? 'var(--bg3)' : col}"/><text x="${bx + bw / 2}" y="${by + 15.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${gone ? col : 'var(--bg)'}">${FORM[it.k][0]}</text>${it.bad ? `<path d="M${bx + bw - 7} ${by - 5}l8 8M${bx + bw + 1} ${by - 5}l-8 8" stroke="var(--cor)" stroke-width="2.5" stroke-linecap="round"/>` : ''}</g>`;
           });
           if (o) {
             const bw = cw - 20, p = o.p * k;

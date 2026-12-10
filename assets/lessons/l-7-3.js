@@ -133,7 +133,7 @@
         };
         const bar = (lab, v, col) => `<div class="barrow"><span>${lab}</span><div><i style="width:${Math.max(0, Math.min(100, v))}%;background:${col}"></i></div><b>${v.toFixed(1)}%</b></div>`;
         const numline = (sp, lo, hi) => {
-          const a = Math.min(-20, Math.floor((lo - 5) / 10) * 10), b = Math.max(st.min + 20, Math.ceil((hi + 5) / 10) * 10), W = 420, H = 92, L = 16, R = 16, y = 52;
+          const a = Math.min(-20, Math.floor((lo - 5) / 10) * 10), b = Math.max(st.min + 20, Math.ceil((hi + 5) / 10) * 10), W = Math.max(280, Math.min(460, (el.clientWidth || 440) - 20)), H = 92, L = 16, R = 16, y = 52;
           const x = v => L + (v - a) / (b - a) * (W - L - R);
           let s = `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="2"/>`;
           const stepT = (b - a) > 120 ? 40 : 20;

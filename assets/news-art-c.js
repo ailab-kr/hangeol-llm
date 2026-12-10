@@ -1,5 +1,5 @@
 /* news cover illustrations (C) */
-(function(){ const I='var(--ink)',B='var(--blue)',M='var(--ink2)',Y='var(--yel)',G='var(--bg)',S='var(--bg3)';
+(function(){ const I='var(--ink)',YI='#14171f',B='var(--blue)',M='var(--ink2)',Y='var(--yel)',G='var(--bg)',S='var(--bg3)';
 const wrap=(body,label)=>`<svg viewBox="0 0 320 180" role="img" aria-label="${label}" class="lvsvg"><rect width="320" height="180" rx="18" fill="${S}"/>${body}</svg>`;
 const f=n=>+n.toFixed(1);
 const T=(x,y,s,c,z=13,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="700" fill="${c}">${s}</text>`;
@@ -16,7 +16,7 @@ const A = {
   '2022-01': () => wrap(`
     <rect x="30" y="22" width="110" height="92" rx="12" fill="${G}"/><rect x="180" y="22" width="110" height="92" rx="12" fill="${G}"/>
     ${[[42,80],[58,62],[74,72],[90,50]].map(([y,w])=>`<rect x="44" y="${y}" width="${w}" height="7" rx="3.5" fill="${B}" opacity=".75"/><rect x="194" y="${y}" width="${w-10}" height="7" rx="3.5" fill="${M}" opacity=".45"/>`).join('')}
-    <circle cx="160" cy="68" r="13" fill="${Y}"/>${T(160,73,'&gt;',I,14)}
+    <circle cx="160" cy="68" r="13" fill="${Y}"/>${T(160,73,'&gt;',YI,14)}
     <g class="mv mv-flag"><circle cx="85" cy="140" r="20" fill="${B}"/>${thumb(84,141,1,G)}</g>
     <circle cx="235" cy="140" r="20" fill="${M}" opacity=".55"/>${thumb(236,139,0,G)}`, '두 답 중 더 나은 답에 엄지를 올리는 사람 평가'),
   // AlphaCode: code window and a rank track at top 54%
@@ -61,7 +61,7 @@ const A = {
     <circle cx="170" cy="112" r="5" fill="${G}"/><circle cx="186" cy="100" r="7" fill="${G}"/>
     <circle cx="214" cy="74" r="22" fill="${G}"/><circle cx="242" cy="58" r="26" fill="${G}"/><circle cx="268" cy="78" r="20" fill="${G}"/><circle cx="240" cy="90" r="22" fill="${G}"/>
     <path d="M240 90C226 80 224 66 233 63C237 62 240 65 240 68C240 65 243 62 247 63C256 66 254 80 240 90Z" fill="${B}"/>
-    <g class="mv mv-pulse"><circle cx="280" cy="134" r="17" fill="${Y}"/>${T(280,141,'?',I,20)}</g>`, '대화 창에서 피어오른 마음 같은 생각 풍선과 물음표'),
+    <g class="mv mv-pulse"><circle cx="280" cy="134" r="17" fill="${Y}"/>${T(280,141,'?',YI,20)}</g>`, '대화 창에서 피어오른 마음 같은 생각 풍선과 물음표'),
   // BLOOM: many collaborators release an open model
   '2022-07': () => { const P=[[40,52],[76,52],[58,92],[40,132],[76,132],[244,52],[280,52],[262,92],[244,132],[280,132]];
     return wrap(`
@@ -98,7 +98,7 @@ const A = {
     <g class="mv mv-pulse"><rect x="126" y="72" width="5" height="18" rx="2" fill="${B}"/></g>
     <rect x="30" y="128" width="260" height="34" rx="17" fill="${I}"/><rect x="48" y="141" width="110" height="8" rx="4" fill="${G}" opacity=".35"/>
     <circle cx="272" cy="145" r="12" fill="${B}"/><path d="M272 151V139M266 144l6-6 6 6" fill="none" stroke="${G}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="270" cy="58" r="26" fill="${Y}"/>${T(270,63,'100만',I,13)}`, '깜박이는 커서가 있는 대화 말풍선과 입력창'),
+    <circle cx="268" cy="62" r="29" fill="${Y}"/>${T(268,66.5,'100만',YI,12.5)}`, '깜박이는 커서가 있는 대화 말풍선과 입력창'),
   // Constitutional AI: a list of principles, the model rewrites its answer
   '2022-12': () => wrap(`
     <rect x="24" y="22" width="100" height="136" rx="10" fill="${G}"/><rect x="24" y="22" width="100" height="26" rx="10" fill="${I}"/><rect x="24" y="38" width="100" height="10" fill="${I}"/>
@@ -130,13 +130,13 @@ const A = {
   '2023-03': () => wrap(`
     <rect x="50" y="16" width="150" height="148" rx="10" fill="${G}"/><rect x="66" y="30" width="90" height="10" rx="5" fill="${I}"/>
     ${[0,1,2,3].map(i=>`<path d="M68 ${66+i*24}l5 5 9-11" fill="none" stroke="${B}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="92" y="${63+i*24}" width="${[80,64,72,56][i]}" height="7" rx="3.5" fill="${M}" opacity=".5"/>`).join('')}
-    <g class="mv mv-r"><circle cx="232" cy="62" r="36" fill="${Y}"/>${T(232,56,'상위',I,13)}${T(232,80,'10%',I,20)}</g>
+    <g class="mv mv-r"><circle cx="250" cy="60" r="36" fill="${Y}"/>${T(250,50,'상위',YI,13)}${T(250,79,'10%',YI,19)}</g>
     <rect x="222" y="110" width="66" height="48" rx="8" fill="${I}"/><path d="M228 152L246 128L258 142L266 134L282 152Z" fill="${G}"/><circle cx="270" cy="122" r="5" fill="${Y}"/>`, '시험지 위의 상위 10% 도장과 그림 입력'),
   // Italy: service switched off, then back on
   '2023-04': () => wrap(`
     <rect x="26" y="26" width="152" height="128" rx="14" fill="${G}"/>
     <rect x="40" y="42" width="90" height="20" rx="10" fill="${M}" opacity=".5"/><rect x="74" y="72" width="90" height="20" rx="10" fill="${B}"/><rect x="40" y="102" width="70" height="20" rx="10" fill="${M}" opacity=".5"/>
-    <circle cx="154" cy="128" r="16" fill="${Y}"/>${T(154,133,'13+',I,12)}
+    <circle cx="154" cy="128" r="16" fill="${Y}"/>${T(154,133,'13+',YI,12)}
     <rect x="212" y="30" width="76" height="34" rx="17" fill="${M}" opacity=".45"/><circle cx="229" cy="47" r="13" fill="${G}"/>${T(250,84,'3월 차단',M,12)}
     <g class="mv mv-pulse"><rect x="212" y="102" width="76" height="34" rx="17" fill="${B}"/><circle cx="271" cy="119" r="13" fill="${G}"/></g>${T(250,156,'4월 재개',I,12)}`, '꺼졌다가 다시 켜진 대화 서비스 스위치'),
   // Hinton: walks out the door and sounds the alarm
@@ -145,7 +145,7 @@ const A = {
     <path d="M34 36L64 46V150L34 158Z" fill="${M}"/><circle cx="58" cy="100" r="3" fill="${Y}"/>
     <g class="mv mv-r"><rect x="132" y="78" width="16" height="26" rx="4" fill="${I}"/><path d="M146 80L212 52V130L146 102Z" fill="${I}"/><rect x="158" y="100" width="8" height="22" rx="3" fill="${M}"/></g>
     <path d="M226 74Q238 91 226 108M240 64Q258 91 240 118" fill="none" stroke="${B}" stroke-width="4" stroke-linecap="round"/>
-    <path d="M280 20L304 62H256Z" fill="${Y}" stroke="${Y}" stroke-width="4" stroke-linejoin="round"/>${T(280,57,'!',I,20)}`, '문을 나서며 확성기로 위험을 경고'),
+    <path d="M280 20L304 62H256Z" fill="${Y}" stroke="${Y}" stroke-width="4" stroke-linejoin="round"/>${T(280,57,'!',YI,20)}`, '문을 나서며 확성기로 위험을 경고'),
   // EU Parliament: hemicycle vote and gavel
   '2023-06': () => { let d=''; [[40,8],[56,11],[72,14],[88,17],[104,20]].forEach(([r,n])=>{for(let i=0;i<n;i++){const t=i/(n-1),a=Math.PI*(1-t),c=t<.8?B:t<.86?I:M;d+=`<circle cx="${f(150+r*Math.cos(a))}" cy="${f(144-r*Math.sin(a))}" r="4.5" fill="${c}" opacity="${c===M?.55:1}"/>`;}});
     return wrap(`${d}${T(150,140,'499',I,18)}
@@ -161,7 +161,7 @@ const A = {
     <g class="mv mv-x">${arr(200,116,226,116,B,4)}</g>
     <path d="M252 98V86h26v12" fill="none" stroke="${B}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="234" y="96" width="62" height="54" rx="8" fill="${B}"/><rect x="259" y="112" width="12" height="9" rx="2" fill="${Y}"/>
-    <rect x="230" y="34" width="70" height="28" rx="14" fill="${Y}"/>${T(265,53,'무료',I,13)}`, '세 크기 모델 상자가 무료로 회사 가방에 담김'),
+    <rect x="230" y="34" width="70" height="28" rx="14" fill="${Y}"/>${T(265,53,'무료',YI,13)}`, '세 크기 모델 상자가 무료로 회사 가방에 담김'),
   // HyperCLOVA X: Korean-first model and search
   '2023-08': () => wrap(`
     <g class="mv mv-pulse"><rect x="28" y="22" width="156" height="80" rx="22" fill="${B}"/><path d="M60 100l-8 18 26-18z" fill="${B}"/>${T(106,72,'한국어',G,26)}</g>
@@ -210,7 +210,7 @@ const A = {
     <rect x="40" y="44" width="250" height="92" fill="${G}"/>${rows}
     <rect x="22" y="30" width="30" height="120" rx="15" fill="${I}"/><rect x="31" y="22" width="12" height="136" rx="6" fill="${M}"/>
     <g class="mv mv-x"><rect x="282" y="40" width="18" height="100" rx="9" fill="${M}"/></g>
-    <rect x="128" y="144" width="64" height="24" rx="12" fill="${Y}"/>${T(160,161,'100만',I,13)}`, '100만 토큰을 담은 긴 두루마리'); },
+    <rect x="128" y="144" width="64" height="24" rx="12" fill="${Y}"/>${T(160,161,'100만',YI,13)}`, '100만 토큰을 담은 긴 두루마리'); },
   // Claude 3: three sibling models, short to long
   '2024-03': () => wrap(`
     <path d="M24 158H296" stroke="${M}" stroke-width="2" stroke-linecap="round"/>
@@ -241,6 +241,6 @@ const A = {
     <g class="mv mv-pulse"><circle cx="148" cy="96" r="18" fill="${G}"/><circle cx="172" cy="80" r="24" fill="${G}"/><circle cx="196" cy="96" r="16" fill="${G}"/><rect x="134" y="94" width="80" height="20" rx="10" fill="${G}"/>
     <path d="M165 88v-6a7 7 0 0 1 14 0v6" fill="none" stroke="${I}" stroke-width="3"/><rect x="161" y="87" width="22" height="18" rx="3" fill="${I}"/></g>
     <rect x="240" y="72" width="62" height="40" rx="14" fill="${B}"/><path d="M252 110l-6 12 18-12z" fill="${B}"/>${[258,271,284].map(x=>`<circle cx="${x}" cy="92" r="3" fill="${G}"/>`).join('')}
-    ${[[56,24],[172,40],[271,52]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="10" fill="${Y}"/>${T(x,y+4.5,i+1,I,12)}`).join('')}`, '기기 안 모델, 잠긴 클라우드, 외부 대화로 이어지는 3단계')
+    ${[[56,24],[172,40],[271,52]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="10" fill="${Y}"/>${T(x,y+4.5,i+1,YI,12)}`).join('')}`, '기기 안 모델, 잠긴 클라우드, 외부 대화로 이어지는 3단계')
 };
 window.HGN_ART = Object.assign(window.HGN_ART || {}, A); })();

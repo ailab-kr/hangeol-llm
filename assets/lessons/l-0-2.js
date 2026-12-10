@@ -62,7 +62,7 @@
         let s = '';
         p.rows.forEach((r, i) => {
           const y = pad + rh * (i + .5), m = r.L.lessons.length, on = r.ids.length > 0;
-          s += `<circle cx="16" cy="${y}" r="12" fill="${on ? r.L.c : 'var(--bg3)'}"/><text x="16" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="${on ? '#fff' : 'var(--ink2)'}">${r.L.id}</text>`;
+          s += `<circle cx="16" cy="${y}" r="12" fill="${on ? 'var(--ink)' : 'var(--bg3)'}"/><text x="16" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="${on ? 'var(--bg)' : 'var(--ink2)'}">${r.L.id}</text>`;
           s += `<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${on ? r.L.c : 'var(--line)'}" stroke-width="${on ? 6 : 3}" stroke-linecap="round"${on ? '' : ' stroke-dasharray="2 6"'}/>`;
           r.L.lessons.forEach((x, j) => {
             const cx = x0 + (x1 - x0) * (j + .5) / m;

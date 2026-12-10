@@ -79,7 +79,7 @@
         const tot = KS.reduce((s, k) => s + sc(k), 0), lv2 = tot >= 6 && sc('f') >= 2 && sc('m') >= 2;
         const weak = KS.filter(k => sc(k) / nq(k) < 0.6), bucket = tot <= 3 ? 0 : tot <= 6 ? 1 : 2, pr = api.pick;
         const prTxt = pr === undefined ? '' : pr === bucket ? '처음 예측이 맞았어요. 내 실력을 잘 알고 있네요.' : pr < bucket ? '처음 예측보다 잘했어요. 생각보다 준비가 돼 있어요!' : '처음 예측보다 적게 맞혔어요. 틀린 곳이 바로 출발점이에요.';
-        qa.innerHTML = `<div class="card" style="border:2px solid var(--c)"><div class="bigl">점검 결과 · ${tot} / ${Q.length}</div><h3 style="font-size:22px;margin:4px 0 10px">${lv2 ? '레벨 2부터 시작해도 좋아요' : '레벨 1부터 차근차근 가요'}</h3>
+        qa.innerHTML = `<div class="card"><div class="bigl">점검 결과 · ${tot} / ${Q.length}</div><h3 style="font-size:22px;margin:4px 0 10px">${lv2 ? '레벨 2부터 시작해도 좋아요' : '레벨 1부터 차근차근 가요'}</h3>
           <p>${lv2 ? '함수와 평균·비율 감각이 충분해요. 레벨 0을 마치면 2-1로 바로 가도 돼요. 레벨 1은 막힐 때 돌아오는 역으로 남겨 두세요.' : '레벨 1의 랩으로 감각을 먼저 만들면 레벨 2가 훨씬 쉬워져요. 손으로 움직여 보면 금방 익숙해져요.'}</p>
           <p>${weak.length ? '다시 볼 곳: ' + weak.map(k => AR[k][1].map(l => `<a href="#${l[0]}">${l[1]}</a>`).join(', ')).join(', ') : '세 영역 모두 좋아요.'}</p>
           ${prTxt ? `<p class="small">${prTxt}</p>` : ''}

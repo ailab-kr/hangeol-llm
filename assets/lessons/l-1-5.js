@@ -52,7 +52,7 @@
         if (a !== b) { const r = 30; g += `<path d="M${cx + r * Math.cos(ta)} ${cy - r * Math.sin(ta)}A${r} ${r} 0 0 ${d > 0 ? 0 : 1} ${cx + r * Math.cos(tb)} ${cy - r * Math.sin(tb)}" fill="none" stroke="var(--yel)" stroke-width="5"/>`;
           g += `<line x1="${X(a[1])}" y1="${Y(a[2])}" x2="${X(b[1])}" y2="${Y(b[2])}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>`; }
         [[a, 'var(--blue)', 'a'], [b, 'var(--cor)', 'b']].forEach(q => g += `<line x1="${cx}" y1="${cy}" x2="${X(q[0][1])}" y2="${Y(q[0][2])}" stroke="${q[1]}" stroke-width="4" marker-end="url(#ar15${q[2]})"/>`);
-        Wd.forEach(w => { const on = w === a || w === b, c = w === a ? 'var(--blue)' : w === b ? 'var(--cor)' : 'var(--ink2)', rt = w[1] > 0.8;
+        Wd.forEach(w => { const on = w === a || w === b, c = w === a ? 'var(--blue)' : w === b ? 'var(--cor)' : 'var(--ink2)', rt = w[1] > 0.8 || w[0] === '상어';
           g += `<circle cx="${X(w[1])}" cy="${Y(w[2])}" r="${on ? 6 : 5}" fill="${c}"/><text x="${X(w[1]) + (rt ? -9 : 9)}" y="${Y(w[2]) + (w[2] < 0 ? 16 : -7)}" text-anchor="${rt ? 'end' : 'start'}" font-size="${on ? 15 : 13}" font-weight="${on ? 700 : 500}" fill="${on ? c : 'var(--ink)'}">${w[0]}</text>`; });
         svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
         svg.innerHTML = `<defs>${[['a', 'var(--blue)'], ['b', 'var(--cor)']].map(m => `<marker id="ar15${m[0]}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${m[1]}"/></marker>`).join('')}</defs>` + g;

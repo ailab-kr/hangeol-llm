@@ -17,6 +17,7 @@
     { h: '쿼리·키·값: 찾는 것, 가진 것, 건네줄 것', html: `<p>어텐션에서 각 토큰은 벡터를 세 개 만들어요. 이것이 [[쿼리·키·값]]이에요. 도서관에 비유하면 이래요.</p>
       <ul><li><b>쿼리(Q)</b>: "나는 이런 걸 찾아요." 검색창에 적은 질문</li><li><b>키(K)</b>: "나는 이런 걸 갖고 있어요." 책 등에 붙은 분류표</li><li><b>값(V)</b>: "나를 고르면 이걸 건네줄게요." 책의 실제 내용</li></ul>
       <p>쿼리와 키의 [[내적]](<a href="#l-1-5">1-5</a>)이 <b>점수</b>예요. 잘 맞을수록 커요. 점수를 가중치로 바꾸는 계산은 <b>소프트맥스</b>예요. 점수마다 지수(<a href="#l-1-4">1-4</a>)를 취한 뒤, 전체 합으로 나눠요. 큰 점수는 더 큰 몫을, 작은 점수는 0에 가까운 몫을 받아요.</p>
+      <p>예를 들어 점수가 2, 1, 0이면 지수는 약 7.4, 2.7, 1이에요. 합 11.1로 나누면 가중치는 <b>0.67, 0.24, 0.09</b>가 돼요. 더하면 1이고, 점수 1등이 가장 큰 몫을 받죠.</p>
       <p class="eq">점수 = Q · K &nbsp;→&nbsp; 가중치 = 소프트맥스(점수) &nbsp;→&nbsp; 결과 = Σ 가중치 × V</p>
       <p>Q, K, V는 토큰 벡터에 서로 다른 가중치 행렬을 곱해 만들어요(<a href="#l-1-6">1-6</a>). 그 행렬의 숫자가 학습으로 정해지는 [[파라미터]]예요.</p>` }
   ],
@@ -49,7 +50,7 @@
         </div></div>
         <h3 style="margin:24px 0 8px">어텐션 지도 (전체)</h3>
         <p class="small" style="margin:0 0 8px">가로줄 = 보는 토큰(쿼리), 세로줄 = 보이는 토큰(키). 진할수록 많이 봐요. 빗금 칸은 뒤쪽이라 가려진 곳이에요.</p>
-        <div class="scroll"><div id="hm45" role="img" style="display:grid;grid-template-columns:4.7em repeat(${n},minmax(26px,1fr));gap:2px;min-width:290px;font-size:13px"></div></div>`;
+        <div class="scroll"><div id="hm45" role="img" style="display:grid;grid-template-columns:minmax(4.7em,max-content) repeat(${n},minmax(26px,1fr));gap:2px;min-width:290px;font-size:13px"></div></div>`;
       const $ = q => el.querySelector(q), SC = $('#sc45');
       let h = 0, sel = 7, touched = false;
       const dot = (a, b) => a.reduce((s, x, k) => s + x * b[k], 0);
@@ -85,7 +86,7 @@
         const hm = $('#hm45'); let g = '<span></span>' + T.map((t, j) => `<span class="small" style="text-align:center;font-weight:600" title="${t}">${j + 1}</span>`).join('');
         T.forEach((t, i) => { const wi = weights(i).w;
           g += `<span style="font-weight:${i === sel ? 700 : 500};color:${i === sel ? 'var(--c)' : 'var(--ink)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i + 1}. ${t}</span>` + T.map((_, j) => j <= i
-            ? `<span data-r="${i}" style="aspect-ratio:1.25;display:grid;place-items:center;border-radius:4px;cursor:pointer;background:color-mix(in srgb,var(--c) ${Math.round(wi[j] * 100)}%,var(--bg2));color:${wi[j] > 0.5 ? '#14171f' : 'var(--ink2)'};font-variant-numeric:tabular-nums;font-size:12px;outline:${i === sel ? '2px solid var(--c)' : 'none'}">${Math.round(wi[j] * 100)}</span>`
+            ? `<span data-r="${i}" style="aspect-ratio:1.25;display:grid;place-items:center;border-radius:4px;cursor:pointer;background:color-mix(in srgb,var(--c) ${Math.round(wi[j] * 100)}%,var(--bg2));color:${wi[j] > 0.5 ? '#14171f' : 'var(--ink)'};font-variant-numeric:tabular-nums;font-size:12px;outline:${i === sel ? '2px solid var(--ink)' : 'none'}">${Math.round(wi[j] * 100)}</span>`
             : `<span data-r="${i}" style="aspect-ratio:1.25;border-radius:4px;cursor:pointer;background:repeating-linear-gradient(45deg,var(--bg3) 0 3px,transparent 3px 7px)"></span>`).join(''); });
         hm.innerHTML = g; hm.setAttribute('aria-label', `${hd.name}의 어텐션 지도. 고른 토큰 ${T[sel]}의 가중치: ${w.map((v, j) => T[j] + ' ' + pct(v)).join(', ')}`);
         arcs();

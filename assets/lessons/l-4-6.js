@@ -23,7 +23,7 @@
     predict: { q: '층을 12개에서 24개로 2배 쌓으면 모델의 파라미터 수는 대략 어떻게 될까요?', o: ['거의 2배', '4배', '거의 그대로'] },
     observe: `층마다 구조와 크기가 같아서 층을 2배로 쌓으면 파라미터도 <b>거의 2배</b>예요(임베딩 표는 층과 상관없어서 딱 2배보다 조금 적어요). <b>MoE</b>를 켜면 계산층이 전문가 8개로 늘어 <b>전체</b> 파라미터는 크게 늘지만, 토큰 하나는 라우터가 고른 전문가 <b>2개만</b> 계산해요. 그래서 토큰당 쓰는 <b>활성</b> 파라미터는 훨씬 적어요. 한 단계씩 눌러 보면 '배를' 벡터에 앞의 '항구에서' 정보가 섞이고, 잔차 연결로 원래 벡터 위에 더해지는 것도 볼 수 있어요.`,
     mount(el, api) {
-      const TK = ['항구에서', '배를', '타고', '갔다'], TC = ['#4f6bff', '#e5484d', '#12a150', '#8e4ec6'];
+      const TK = ['항구에서', '배를', '타고', '갔다'], TC = ['var(--blue)', 'var(--cor)', 'var(--ink)', 'var(--ink2)'];
       const X0 = [[0.8, 0.1, -0.3, 0.2], [0.1, 0.9, 0.4, -0.5], [-0.2, 0.3, 0.9, 0.1], [0.4, -0.6, 0.2, 0.8]];
       const A = [[1, 0, 0, 0], [0.6, 0.4, 0, 0], [0.2, 0.5, 0.3, 0], [0.1, 0.3, 0.4, 0.2]];
       const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -64,12 +64,12 @@
       const draw = () => {
         const W = box.clientWidth; if (!W) return;
         const bw = Math.min(260, W - 96), cx = 12 + bw / 2 + Math.max(0, (W - 96 - bw) / 2), xr = cx + bw / 2 + 30, H = 480;
-        const on = k => k === st, fill = k => on(k) ? 'color-mix(in srgb,var(--c) 20%,var(--bg))' : 'var(--bg)', stroke = k => on(k) ? 'var(--c)' : 'var(--line)', sw = k => on(k) ? 3.5 : 2;
+        const on = k => k === st, fill = k => on(k) ? 'color-mix(in srgb,var(--c) 20%,var(--bg))' : 'var(--bg)', stroke = k => on(k) ? 'var(--ink)' : 'var(--line)', sw = k => on(k) ? 2 : 1.5;
         let g = `<path d="M${cx} ${YS[0] + 16}V${YS[5] - 16}" stroke="var(--ink2)" stroke-width="2.5"/>`;
         g += `<path d="M${cx} ${YS[0] + 22}H${xr}V${YS[2]}H${cx + 16}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ah46)"/>`;
         g += `<path d="M${cx} ${YS[2] + 22}H${xr}V${YS[4]}H${cx + 16}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ah46)"/>`;
         g += `<text x="${xr + 6}" y="${(YS[0] + YS[2]) / 2 + 8}" font-size="12" fill="var(--blue)" text-anchor="start" transform="rotate(90 ${xr + 6} ${(YS[0] + YS[2]) / 2 + 8})">잔차</text><text x="${xr + 6}" y="${(YS[2] + YS[4]) / 2 + 8}" font-size="12" fill="var(--blue)" transform="rotate(90 ${xr + 6} ${(YS[2] + YS[4]) / 2 + 8})">잔차</text>`;
-        const chips = (y, k) => TK.map((t, i) => { const w = bw / 4 - 6, x = cx - bw / 2 + i * (bw / 4) + 3; return `<rect x="${x}" y="${y - 15}" width="${w}" height="30" rx="8" fill="${fill(k)}" stroke="${on(k) ? TC[i] : 'var(--line)'}" stroke-width="${on(k) ? 3 : 2}"/><text x="${x + w / 2}" y="${y + 5}" text-anchor="middle" font-size="${bw < 220 ? 11 : 13}" font-weight="600" fill="var(--ink)">${t}</text>`; }).join('');
+        const chips = (y, k) => TK.map((t, i) => { const w = bw / 4 - 6, x = cx - bw / 2 + i * (bw / 4) + 3; return `<rect x="${x}" y="${y - 15}" width="${w}" height="30" rx="8" fill="${on(k) ? `color-mix(in srgb,${TC[i]} 22%,var(--bg))` : 'var(--bg)'}" stroke="${on(k) ? 'none' : 'var(--line)'}" stroke-width="1.5"/><text x="${x + w / 2}" y="${y + 5}" text-anchor="middle" font-size="${bw < 220 ? 11 : 13}" font-weight="600" fill="var(--ink)">${t}</text>`; }).join('');
         g += chips(YS[0], 0) + `<text x="${cx - bw / 2}" y="${YS[0] - 22}" font-size="12" fill="var(--ink2)">입력 벡터</text>`;
         g += `<rect x="${cx - bw / 2}" y="${YS[1] - 22}" width="${bw}" height="44" rx="10" fill="${fill(1)}" stroke="${stroke(1)}" stroke-width="${sw(1)}"/><text x="${cx}" y="${YS[1] + 6}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">어텐션 · 서로 보기</text>`;
         [2, 4].forEach(k => { g += `<circle cx="${cx}" cy="${YS[k]}" r="16" fill="${fill(k)}" stroke="${stroke(k)}" stroke-width="${sw(k)}"/><text x="${cx}" y="${YS[k] + 7}" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)">+</text><text x="${cx - 24}" y="${YS[k] + 5}" text-anchor="end" font-size="13" fill="var(--ink2)">더하기·정규화</text>`; });
@@ -78,7 +78,7 @@
           g += `<rect x="${cx - bw / 2}" y="${YS[3] - 46}" width="${bw}" height="92" rx="10" fill="${fill(3)}" stroke="${stroke(3)}" stroke-width="${sw(3)}"/><text x="${cx}" y="${YS[3] - 28}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">라우터 → 전문가 8개 중 2개</text>`;
           const ew = (bw - 20) / 4;
           for (let e = 0; e < 8; e++) { const ex = cx - bw / 2 + 10 + (e % 4) * ew, ey = YS[3] - 18 + Math.floor(e / 4) * 30, used = st >= 3 && route.some(r => r.some(([k]) => k === e));
-            g += `<rect x="${ex + 2}" y="${ey}" width="${ew - 4}" height="26" rx="6" fill="${used ? 'color-mix(in srgb,var(--c) 30%,var(--bg))' : 'var(--bg2)'}" stroke="${used ? 'var(--c)' : 'var(--line)'}" stroke-width="1.5"/><text x="${ex + 8}" y="${ey + 17}" font-size="11" font-weight="600" fill="var(--ink2)">E${e + 1}</text>`;
+            g += `<rect x="${ex + 2}" y="${ey}" width="${ew - 4}" height="26" rx="6" fill="${used ? 'color-mix(in srgb,var(--c) 30%,var(--bg))' : 'var(--bg2)'}" stroke="${used ? 'none' : 'var(--line)'}" stroke-width="1.5"/><text x="${ex + 8}" y="${ey + 17}" font-size="11" font-weight="600" fill="var(--ink2)">E${e + 1}</text>`;
             if (st >= 3) route.forEach((r, i) => r.forEach(([k], m) => { if (k === e) g += `<circle cx="${ex + ew - 10 - (i % 2) * 9}" cy="${ey + 8 + Math.floor(i / 2) * 10}" r="4" fill="${TC[i]}"/>`; })); }
         }
         g += chips(YS[5], 5) + `<text x="${cx - bw / 2}" y="${YS[5] + 32}" font-size="12" fill="var(--ink2)">출력 → 다음 층의 입력</text>`;

@@ -79,7 +79,7 @@
         if (drawn) {
           const out = sample(R), cnt = {}; out.forEach(i => { cnt[i] = (cnt[i] || 0) + 1; });
           $('#oh47').textContent = `씨앗 ${Math.max(0, Math.floor(+SD.value) || 0)}로 10번 뽑았어요. 같은 설정과 씨앗이면 다시 눌러도 똑같아요.`;
-          $('#out47').innerHTML = out.map((i, r) => `<span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:15px;font-weight:600;background:${i === 0 ? 'color-mix(in srgb,var(--c) 22%,var(--bg))' : 'var(--bg2)'};border:1.5px solid ${i === 0 ? 'var(--c)' : 'var(--line)'}"><span class="small" style="font-size:12px">${r + 1}</span>${t[i][0]}</span>`).join('');
+          $('#out47').innerHTML = out.map((i, r) => `<span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:15px;font-weight:600;background:${i === 0 ? 'color-mix(in srgb,var(--c) 22%,var(--bg))' : 'var(--bg2)'}"><span class="small" style="font-size:12px">${r + 1}</span>${t[i][0]}</span>`).join('');
           $('#tl47').textContent = '모아 보면: ' + Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([i, c]) => `${t[i][0]} ${c}번`).join(' · ') + (Object.keys(cnt).length === 1 ? ' → 10번 모두 같아요.' : '');
         }
       };

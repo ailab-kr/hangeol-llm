@@ -38,7 +38,7 @@
         <div><div class="bigl" id="hl32">은닉 뉴런 수</div><div class="row" role="group" aria-labelledby="hl32" id="h32"><button data-h="0">없음</button><button data-h="2">2개</button><button data-h="3">3개</button><button data-h="4">4개</button></div></div>
         <div><div class="bigl" id="al32">활성화 함수</div><div class="row" role="group" aria-labelledby="al32" id="ac32"><button data-a="none">없음</button><button data-a="relu">ReLU</button><button data-a="sig">시그모이드</button></div></div>
         <div class="row"><button class="btn pri" id="re32">다른 출발점에서 다시 학습</button><button id="ln32" aria-pressed="false">숨은 뉴런의 선 보기</button></div>
-        <svg id="nn32" viewBox="0 0 260 96" role="img" aria-label="신경망 구조 그림" style="width:100%;max-width:300px;height:auto"></svg>
+        <svg id="nn32" viewBox="0 0 260 100" role="img" aria-label="신경망 구조 그림" style="width:100%;max-width:300px;height:auto"></svg>
         <p class="small" style="margin:0">● 파란 동그라미와 ■ 빨간 네모를 나누는 문제예요. 바탕색은 신경망의 판단이고, 굵은 선이 경계(출력 0.5)예요. 설정을 바꾸면 처음부터 500걸음 학습해요.</p>
       </div></div>`;
       const box = el.querySelector('#p32'), svg = box.querySelector('svg'), nn = el.querySelector('#nn32');

@@ -397,3 +397,10 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--
 /* header art: never crop; cap width so it stays short on phones and tablets */
 .nheadart{max-height:none}
 @media(max-width:899px){.nheadart{max-width:480px}}
+/* lesson QA 12-11: calm dark field box (yellow links stay readable), muted text inside pressed/primary buttons */
+.les .field{background:light-dark(var(--ink),var(--bg3));color:light-dark(var(--bg),var(--ink))}
+.les .field p,.les .field li{color:light-dark(color-mix(in srgb,var(--bg) 82%,var(--ink)),color-mix(in srgb,var(--ink) 85%,var(--bg3)))}
+.les .field .k{color:light-dark(color-mix(in srgb,var(--blue) 60%,var(--bg)),var(--blue))}
+.lab button[aria-pressed=true] .small,.lab button.pick .small,.lab .btn.pri .small,
+.lab button[aria-pressed=true] [style*="ink2"],.lab button.pick [style*="ink2"],.lab .btn.pri [style*="ink2"]{color:inherit!important;opacity:.78}.les .field code{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}
+.les .field a{color:light-dark(color-mix(in srgb,var(--blue) 50%,#fff),var(--blue))}
