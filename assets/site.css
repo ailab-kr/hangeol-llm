@@ -293,3 +293,19 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--
 #app>*{animation:rise .45s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#app>*,.cont::after,.labhd h2::before{animation:none}}
+/* level illustrations */
+.lvart{margin-bottom:14px;border-radius:16px;overflow:hidden}
+.lvart svg{display:block;width:100%;height:auto}
+.lvart.sm{margin-bottom:12px;max-width:200px}
+.lgart{flex:none;width:64px;border-radius:10px;overflow:hidden;margin-top:2px}
+.lgart svg{display:block;width:100%;height:auto}
+.lvsvg .mv{transition:transform .6s var(--ease);transform-box:fill-box;transform-origin:center}
+.lvsec:hover .mv-x,.lg:hover .mv-x{transform:translateX(8px)}
+.lvsec:hover .mv-r,.lg:hover .mv-r{transform:rotate(-6deg)}
+.lvsec:hover .mv-roll,.lg:hover .mv-roll{transform:translate(4px,6px) rotate(90deg)}
+.lvsec:hover .mv-pulse,.lg:hover .mv-pulse{transform:scale(1.04)}
+.lvsec:hover .mv-flag,.lg:hover .mv-flag{transform:translateY(-4px)}
+.lvsec:hover .mv-spin,.lg:hover .mv-spin{transform:rotate(120deg)}
+.lvsec:hover .mv-bar{transform:scaleX(1.12);transform-origin:left}
+@media(max-width:900px){.lvart{max-width:280px}}
+.lessons{align-self:start;align-content:start}
