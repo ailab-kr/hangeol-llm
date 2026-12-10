@@ -119,7 +119,7 @@ function vMap(focus) {
   <p class="lead" style="color:var(--ink2);max-width:42em;margin:12px 0 18px">레벨 0부터 순서대로 가는 것을 추천해요. 이미 아는 레벨은 퀴즈로 확인하고 건너뛰어도 됩니다.</p>
   ${HG.levels.map(L => `<div class="lvsec" id="map-${L.id}"><div class="lvhead">${window.HG_ART ? `<div class="lvart">${HG_ART(L.id)}</div>` : ''}<span class="chip" style="background:${L.c}"><i>${L.id}</i>레벨 ${L.id}</span><h2>${esc(L.name)}</h2><p>${esc(L.q)}</p>
     <p class="small">${L.lessons.filter(x => P.done[x[0]]).length} / ${L.lessons.length} 완료</p></div>
-    <div class="lessons">${L.lessons.map((x, j) => { const l = byId[x[0]]; return `<a class="lc" style="--c:${L.c}" href="#${x[0]}"><span class="no">${L.id}-${j + 1}</span><b>${esc(x[1])}</b><span class="small">${esc(x[2])}</span><span class="meta"><span>약 ${x[3]}분</span><span title="${diffName(x[4])}">${diffDots(x[4])}</span>${P.done[x[0]] ? '<span class="tag done">완료</span>' : l.ready ? '<span class="tag ready">공개</span>' : '<span class="tag">준비 중</span>'}</span></a>`; }).join('')}</div></div>`).join('')}
+    <div class="lessons">${L.lessons.map((x, j) => { const l = byId[x[0]]; return `<a class="lc" style="--c:${L.c}" href="#${x[0]}">${window.HG_LART && HG_LART[x[0]] ? `<span class="lcart">${HG_LART[x[0]]()}</span>` : ''}<span class="no">${L.id}-${j + 1}</span><b>${esc(x[1])}</b><span class="small">${esc(x[2])}</span><span class="meta"><span>약 ${x[3]}분</span><span title="${diffName(x[4])}">${diffDots(x[4])}</span>${P.done[x[0]] ? '<span class="tag done">완료</span>' : l.ready ? '<span class="tag ready">공개</span>' : '<span class="tag">준비 중</span>'}</span></a>`; }).join('')}</div></div>`).join('')}
   </section>`;
   if (focus) { const el = document.getElementById(focus); if (el) el.scrollIntoView(); }
 }
@@ -132,10 +132,11 @@ function vLesson(id) {
   const l = byId[id]; if (!l) return vHome();
   const L = l.lv, D = LES[id], pos = all.indexOf(l), nxt = all[pos + 1], prv = all[pos - 1];
   P.last = id; save();
-  const head = `<div class="crumb"><a href="#map-${L.id}">레벨 ${L.id} · ${esc(L.name)}</a><span>›</span><span>${L.id}-${l.i + 1}</span></div>
+  const lart = window.HG_LART && HG_LART[id] ? `<div class="lheadart">${HG_LART[id]()}</div>` : '';
+  const head = `${lart}<div class="crumb"><a href="#map-${L.id}">레벨 ${L.id} · ${esc(L.name)}</a><span>›</span><span>${L.id}-${l.i + 1}</span></div>
     <h1>${esc(l.title)}</h1><p class="q">${esc(l.q)}</p>
     <div class="lmeta"><span class="tag">약 ${l.min}분</span><span class="tag">${diffDots(l.diff)} ${diffName(l.diff)}</span>${P.done[id] ? '<span class="tag done">완료</span>' : ''}</div>`;
-  const nextCard = nxt ? `<div class="next"><div><span class="small">다음 걸음</span><h3 style="margin-top:4px">${nxt.lv.id}-${nxt.i + 1}. ${esc(nxt.title)}</h3><span class="small">${esc(nxt.q)}${nxt.ready ? '' : ' · 준비 중'}</span></div><div class="row">${D ? `<button id="done" class="btn ${P.done[id] ? '' : 'pri'}">${P.done[id] ? '완료함 ✓' : '이 레슨 완료'}</button>` : ''}<a class="btn" href="#${nxt.id}">다음 →</a></div></div>` : '';
+  const nextCard = nxt ? `<div class="next${window.HG_LART && HG_LART[nxt.id] ? ' hasart' : ''}">${window.HG_LART && HG_LART[nxt.id] ? `<span class="nextart">${HG_LART[nxt.id]()}</span>` : ''}<div><span class="small">다음 걸음</span><h3 style="margin-top:4px">${nxt.lv.id}-${nxt.i + 1}. ${esc(nxt.title)}</h3><span class="small">${esc(nxt.q)}${nxt.ready ? '' : ' · 준비 중'}</span></div><div class="row">${D ? `<button id="done" class="btn ${P.done[id] ? '' : 'pri'}">${P.done[id] ? '완료함 ✓' : '이 레슨 완료'}</button>` : ''}<a class="btn" href="#${nxt.id}">다음 →</a></div></div>` : '';
   if (!D) {
     app.innerHTML = `<div class="wrap les" style="--c:${L.c}"><nav class="toc">${window.HG_ART ? `<div class="lvart sm">${HG_ART(L.id)}</div>` : ''}<div class="lvl">레벨 ${L.id} · ${esc(L.name)}</div>${L.lessons.map((x, j) => `<a href="#${x[0]}" ${x[0] === id ? 'style="color:var(--ink);border-color:var(--c);font-weight:600"' : ''}>${L.id}-${j + 1} ${esc(x[1])}</a>`).join('')}</nav>
     <article class="body"><header class="lhead">${head}</header>

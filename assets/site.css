@@ -309,3 +309,15 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--
 .lvsec:hover .mv-bar{transform:scaleX(1.12);transform-origin:left}
 @media(max-width:900px){.lvart{max-width:280px}}
 .lessons{align-self:start;align-content:start}
+
+/* lesson illustrations */
+.lcart{display:block;margin:-4px -4px 6px;border-radius:10px;overflow:hidden}
+.lcart svg{display:block;width:100%;height:auto}
+.lc:hover .lvsvg .mv-x{transform:translateX(8px)}.lc:hover .lvsvg .mv-r{transform:rotate(-6deg)}.lc:hover .lvsvg .mv-roll{transform:translate(4px,6px) rotate(90deg)}.lc:hover .lvsvg .mv-pulse{transform:scale(1.05)}.lc:hover .lvsvg .mv-flag{transform:translateY(-4px)}.lc:hover .lvsvg .mv-spin{transform:rotate(120deg)}
+.lhead{position:relative}
+.lheadart{float:right;width:min(260px,34%);margin:0 0 10px 20px;border-radius:16px;overflow:hidden}
+.lheadart svg{display:block;width:100%;height:auto}
+.lhead .depth{clear:both}
+.next.hasart{grid-template-columns:120px minmax(0,1fr) auto}
+.nextart{border-radius:12px;overflow:hidden}.nextart svg{display:block;width:100%;height:auto}
+@media(max-width:600px){.lheadart{float:none;width:100%;max-width:320px;margin:0 0 14px}.next.hasart{grid-template-columns:minmax(0,1fr)}.nextart{max-width:200px}}
