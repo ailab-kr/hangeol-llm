@@ -209,8 +209,11 @@ window.HGN = (function () {
       <div class="nprevnext">${prv ? `<a class="next" href="#n-${prv.id}"><div><span class="small">← 이전 달 ${prv.id.replace('-', '.')}</span><h3 style="margin-top:4px">${esc(prv.title)}</h3></div></a>` : '<span></span>'}${nxt ? `<a class="next" href="#n-${nxt.id}" style="text-align:right"><div><span class="small">다음 달 ${nxt.id.replace('-', '.')} →</span><h3 style="margin-top:4px">${esc(nxt.title)}</h3></div></a>` : '<span></span>'}</div>
     </article></div>`;
     app.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById('s-' + a.dataset.go).scrollIntoView({ behavior: 'smooth' }); }));
-    const vz = document.getElementById('nvz'), t = (x.viz && x.viz.type) || 'none';
-    try { (V[t] || V.none)(vz, (x.viz && x.viz.data) || {}, x); } catch (err) { vz.innerHTML = '<p class="small">그림을 그리지 못했어요.</p>'; }
+    const vz = document.getElementById('nvz'), t = (x.viz && x.viz.type) || 'none', SP = window.HGN_SPECIAL || {};
+    try {
+      if (SP[x.id]) { SP[x.id](vz, x, { ro, cleanup: f => cleanup.push(f), fmt, esc }); const hd = document.querySelector('#s-scene .labhd span'); if (hd && SP[x.id].note) hd.textContent = SP[x.id].note; }
+      else (V[t] || V.none)(vz, (x.viz && x.viz.data) || {}, x);
+    } catch (err) { vz.innerHTML = '<p class="small">그림을 그리지 못했어요.</p>'; }
     // thread: this month on a mini timeline with its links
     const thr = document.getElementById('nthr'), s = thr.querySelector('svg'), rel = [...new Set([...back, ...links, id])].filter(k => byId[k]).sort();
     ro(thr, () => { const W = thr.clientWidth, H = thr.clientHeight, a = N[0].id, b = N[N.length - 1].id, idx = k => N.indexOf(byId[k]), sx = k => 20 + idx(k) / Math.max(1, N.length - 1) * (W - 40);
