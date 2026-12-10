@@ -8,7 +8,7 @@
   story: {
     html: `<p>게임 캐릭터를 고를 때 능력치 표를 봐요. 전사는 [힘 9, 속도 3, 마법 1], 마법사는 [힘 2, 속도 4, 마법 9]. 숫자 세 개만 봐도 어떤 캐릭터인지 감이 와요.</p>
     <p style="margin:0">능력치가 비슷하면 플레이 느낌도 비슷하겠죠. 그렇다면 <b>단어</b>도 이렇게 숫자 몇 개로 적을 수 있지 않을까요? 뜻이 비슷한 단어는 숫자도 비슷하게요. AI는 실제로 이렇게 해요.</p>`,
-    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="8" y="8" width="204" height="154" rx="12" fill="#fff" stroke="#14171f" stroke-width="3"/>${[['힘', 9, 2], ['속도', 3, 4], ['마법', 1, 9]].map((r, i) => `<text x="22" y="${48 + i * 40}" font-size="15" font-weight="700" fill="#14171f">${r[0]}</text><rect x="64" y="${34 + i * 40}" width="${r[1] * 14}" height="11" rx="4" fill="#1f3bd6"/><rect x="64" y="${47 + i * 40}" width="${r[2] * 14}" height="11" rx="4" fill="#ff5a4e"/>`).join('')}</svg>`
+    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="8" y="8" width="204" height="154" rx="12" fill="#fff" stroke="#14171f" stroke-width="3"/>${[['힘', 9, 2], ['속도', 3, 4], ['마법', 1, 9]].map((r, i) => `<text x="22" y="${48 + i * 40}" font-size="15" font-weight="700" fill="#14171f">${r[0]}</text><rect x="64" y="${34 + i * 40}" width="${r[1] * 14}" height="11" rx="4" fill="#3451ff"/><rect x="64" y="${47 + i * 40}" width="${r[2] * 14}" height="11" rx="4" fill="#e5484d"/>`).join('')}</svg>`
   },
   concept: [
     { h: '벡터는 순서가 정해진 숫자 목록이에요', html: `<p><b>벡터</b>는 숫자 여러 개를 정해진 순서로 묶은 것이에요. [9, 3, 1]에서 첫 칸은 힘, 둘째 칸은 속도라는 약속이 있어야 뜻이 생겨요. 칸이 몇 개든 상관없어요.</p>

@@ -73,11 +73,11 @@ window.HG3D = (function () {
       ring.position.copy(p); ring.lookAt(0, p.y, 0); g.add(ring);
     });
     // beacon over the next station
-    const beacon = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.7, 4), new THREE.MeshStandardMaterial({ color: 0xffc933, emissive: 0xffc933, emissiveIntensity: 0.4 }));
+    const beacon = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.7, 4), new THREE.MeshStandardMaterial({ color: 0xf5c542, emissive: 0xf5c542, emissiveIntensity: 0.4 }));
     beacon.rotation.x = Math.PI; g.add(beacon);
     // the train: runs from the first station up to the next station, then waits and repeats
     const train = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.42, 0.46), new THREE.MeshStandardMaterial({ color: 0xffc933, roughness: 0.4 }));
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.42, 0.46), new THREE.MeshStandardMaterial({ color: 0xf5c542, roughness: 0.4 }));
     const win = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.16, 0.48), new THREE.MeshStandardMaterial({ color: 0x14171f })); win.position.y = 0.06;
     train.add(body, win); g.add(train);
     const along = f => { const t = f / (n - 1), a = t * turns * Math.PI * 2; return new THREE.Vector3(R * Math.cos(a), t * H + 0.42, R * Math.sin(a)); };
@@ -108,7 +108,7 @@ window.HG3D = (function () {
     const G = (x, y) => { const h = 1e-4; return [(L(x + h, y) - L(x - h, y)) / (2 * h), (L(x, y + h) - L(x, y - h)) / (2 * h)]; };
     const SC = 1.6, Z = 1.25, S = stage(el, { dist: 17.5, pitch: 0.78, yaw: 0.75, target: new THREE.Vector3(0, 1.4, 0), auto: false, min: 8, max: 30 });
     const seg = 90, geo = new THREE.PlaneGeometry(8, 8, seg, seg); geo.rotateX(-Math.PI / 2);
-    const pos = geo.attributes.position, cols = [], lo = new THREE.Color('#1f3bd6'), mid = new THREE.Color('#8fd3c9'), hi = new THREE.Color('#ffc933'), tmp = new THREE.Color();
+    const pos = geo.attributes.position, cols = [], lo = new THREE.Color('#2438c7'), mid = new THREE.Color('#9fb0ff'), hi = new THREE.Color('#f1f3f7'), tmp = new THREE.Color();
     let hmin = 1e9, hmax = -1e9; for (let i = 0; i < pos.count; i++) { const h = L(pos.getX(i) / SC, pos.getZ(i) / SC); hmin = Math.min(hmin, h); hmax = Math.max(hmax, h); }
     for (let i = 0; i < pos.count; i++) { const x = pos.getX(i) / SC, z = pos.getZ(i) / SC, h = L(x, z); pos.setY(i, h * Z); const t = Math.pow((h - hmin) / (hmax - hmin), 0.8); tmp.copy(t < 0.5 ? lo : mid).lerp(t < 0.5 ? mid : hi, t < 0.5 ? t * 2 : (t - 0.5) * 2); cols.push(tmp.r, tmp.g, tmp.b); }
     geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); geo.computeVertexNormals();
@@ -116,7 +116,7 @@ window.HG3D = (function () {
     S.scene.add(surf);
     const wire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.PlaneGeometry(8, 8, 24, 24)), new THREE.LineBasicMaterial({ color: 0x14171f, transparent: true, opacity: 0.08 }));
     wire.geometry.rotateX(-Math.PI / 2); { const p = wire.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, L(p.getX(i) / SC, p.getZ(i) / SC) * Z + 0.01); } S.scene.add(wire);
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), new THREE.MeshStandardMaterial({ color: 0xffc933, roughness: 0.3, emissive: 0x6a4b00, emissiveIntensity: 0.3 }));
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), new THREE.MeshStandardMaterial({ color: 0xf5c542, roughness: 0.3, emissive: 0x6a4b00, emissiveIntensity: 0.3 }));
     S.scene.add(ball);
     const trailGeo = new THREE.BufferGeometry(), trail = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: 0xff5a4e }));
     S.scene.add(trail);

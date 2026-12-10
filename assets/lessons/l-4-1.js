@@ -8,7 +8,7 @@
   story: {
     html: `<p>조각 퍼즐 상자를 하나 받았어요. 상자 안 조각의 <b>종류는 정해져</b> 있어요. 자주 쓰는 모양은 큰 조각 하나로 들어 있고, 드문 모양은 작은 조각 여러 개를 이어 붙여 만들어야 해요.</p>
     <p style="margin:0">언어 모델이 글을 읽는 방식이 이와 같아요. 모델은 글자를 그대로 못 읽어요. 정해진 <b>조각 사전</b>에 맞춰 글을 자르고, 조각마다 붙은 번호를 읽어요. 자주 나오는 말은 큰 조각 하나, 드문 말은 작은 조각 여러 개가 돼요.</p>`,
-    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="8" y="8" width="204" height="154" rx="12" fill="#fff" stroke="#14171f" stroke-width="3"/>${[[18, 52, '학교', '#ffc933'], [74, 26, '에', '#dfe6ff'], [104, 26, '서', '#ffd9d5'], [134, 66, '공부', '#c9f0dc']].map(c => `<rect x="${c[0]}" y="36" width="${c[1]}" height="34" rx="7" fill="${c[3]}" stroke="#14171f" stroke-width="2.5"/><text x="${c[0] + c[1] / 2}" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#14171f">${c[2]}</text>`).join('')}<path d="M70 82v20M100 82v20M130 82v20" stroke="#ff5a4e" stroke-width="3" stroke-dasharray="4 4"/>${[[22, '1043'], [76, '17'], [106, '58'], [140, '2210']].map(c => `<text x="${c[0]}" y="134" font-size="15" font-family="monospace" font-weight="700" fill="#1f3bd6">${c[1]}</text>`).join('')}<text x="18" y="154" font-size="11" fill="#4a5162">조각마다 번호</text></svg>`
+    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="8" y="8" width="204" height="154" rx="12" fill="#fff" stroke="#14171f" stroke-width="3"/>${[[18, 52, '학교', '#f5c542'], [74, 26, '에', '#eceffd'], [104, 26, '서', '#ffd9d5'], [134, 66, '공부', '#c9f0dc']].map(c => `<rect x="${c[0]}" y="36" width="${c[1]}" height="34" rx="7" fill="${c[3]}" stroke="#14171f" stroke-width="2.5"/><text x="${c[0] + c[1] / 2}" y="59" text-anchor="middle" font-size="16" font-weight="700" fill="#14171f">${c[2]}</text>`).join('')}<path d="M70 82v20M100 82v20M130 82v20" stroke="#e5484d" stroke-width="3" stroke-dasharray="4 4"/>${[[22, '1043'], [76, '17'], [106, '58'], [140, '2210']].map(c => `<text x="${c[0]}" y="134" font-size="15" font-family="monospace" font-weight="700" fill="#3451ff">${c[1]}</text>`).join('')}<text x="18" y="154" font-size="11" fill="#4a5162">조각마다 번호</text></svg>`
   },
   concept: [
     { h: '모델은 조각의 번호를 읽어요', html: `<p>컴퓨터는 숫자만 계산할 수 있어요. 그래서 글을 먼저 조각으로 자르고, 조각마다 정해진 번호를 붙여요. 이 조각이 [[토큰]]이에요. 글을 토큰으로 자르는 프로그램은 <b>토크나이저</b>(tokenizer)라고 불러요.</p>
@@ -51,7 +51,7 @@
       const charTok = text => seg ? Array.from(seg.segment(text), s => s.segment) : Array.from(text);
       const wordTok = text => text.split(/\s+/).filter(Boolean);
       const PRE = [['한국어', '나는 오늘 학교에서 친구와 함께 수학 공부를 했어요.'], ['영어 (같은 뜻)', 'I studied math with my friend at school today.'], ['섞어서', '오늘 transformer 모델을 처음 배웠는데 정말 재미있었어요!'], ['숫자·이모지', '2026년 12월 10일, 시험 끝! 🎉👍']];
-      const CTX = 16384, COL = ['color-mix(in srgb,var(--yel) 50%,var(--bg))', 'color-mix(in srgb,var(--blue) 18%,var(--bg))', 'color-mix(in srgb,var(--ok) 20%,var(--bg))', 'color-mix(in srgb,var(--l3) 18%,var(--bg))'];
+      const CTX = 16384, COL = ['color-mix(in srgb,var(--blue) 20%,var(--bg))', 'var(--bg3)', 'color-mix(in srgb,var(--blue) 9%,var(--bg))', 'color-mix(in srgb,var(--ink) 14%,var(--bg))'];
       const box = 'border:1px solid var(--line);border-radius:12px;padding:12px 14px';
       el.innerHTML = `<div style="display:flex;flex-direction:column;gap:16px">
         <div class="ctl"><label for="tx41">자를 글 (직접 써 봐도 돼요)</label>

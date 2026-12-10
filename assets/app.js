@@ -97,10 +97,10 @@ function vHome() {
   <section class="band"><div class="wrap">
     <h2 style="margin-bottom:22px">이렇게 배워요</h2>
     <div class="why">
-      <div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="var(--yel)"/><path d="M17 33l7-12 6 8 5-6 6 10z" fill="#14171f"/></svg><h3>먼저 예측해요</h3><p>실험마다 "어떻게 될 것 같아요?"를 먼저 고르고, 직접 움직여 확인합니다. 틀린 예측이 가장 오래 기억에 남아요.</p></div>
-      <div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="var(--l2)"/><rect x="14" y="30" width="28" height="4" rx="2" fill="#fff"/><circle cx="22" cy="32" r="6" fill="#ffc933"/></svg><h3>손으로 움직여요</h3><p>슬라이더를 끌고 버튼을 눌러 결과가 바뀌는 걸 봅니다. 수식은 마지막에, 원하면 펼쳐 봐요.</p></div>
-      <div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#14171f"/><path d="M18 20h20v4H18zm0 8h20v4H18zm0 8h13v4H18z" fill="#ffc933"/></svg><h3>현장 이야기를 들어요</h3><p>실제 LLM 학습 실험에서 겪은 성공과 실수를 기록(학습 원장)에서 가져와 보여 줍니다. 출처 번호도 함께요.</p></div>
-      <div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="var(--l6)"/><path d="M17 29l7 7 15-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>결과를 의심해요</h3><p>점수가 올랐다고 바로 믿지 않아요. 기준선, 대조군, 잡음까지 확인하는 "실험하는 법"을 따로 배웁니다.</p></div>
+      <div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="var(--bg3)"/><path d="M17 33l7-12 6 8 5-6 6 10z" fill="var(--ink)"/></svg><h3>먼저 예측해요</h3><p>실험마다 "어떻게 될 것 같아요?"를 먼저 고르고, 직접 움직여 확인합니다. 틀린 예측이 가장 오래 기억에 남아요.</p></div>
+      <div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="var(--bg3)"/><rect x="14" y="30" width="28" height="4" rx="2" fill="var(--ink)"/><circle cx="22" cy="32" r="6" fill="var(--blue)"/></svg><h3>손으로 움직여요</h3><p>슬라이더를 끌고 버튼을 눌러 결과가 바뀌는 걸 봅니다. 수식은 마지막에, 원하면 펼쳐 봐요.</p></div>
+      <div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="var(--bg3)"/><path d="M18 20h20v4H18zm0 8h20v4H18zm0 8h13v4H18z" fill="var(--ink)"/></svg><h3>현장 이야기를 들어요</h3><p>실제 LLM 학습 실험에서 겪은 성공과 실수를 기록(학습 원장)에서 가져와 보여 줍니다. 출처 번호도 함께요.</p></div>
+      <div><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="var(--ink)"/><path d="M17 29l7 7 15-16" stroke="var(--bg)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>결과를 의심해요</h3><p>점수가 올랐다고 바로 믿지 않아요. 기준선, 대조군, 잡음까지 확인하는 "실험하는 법"을 따로 배웁니다.</p></div>
     </div></div></section>`;
   const h3 = $('#hero3d'), r2 = $('#route'), b3 = $('#v3d'), b2 = $('#v2d');
   let drawn2 = false;

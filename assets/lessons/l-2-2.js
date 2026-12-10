@@ -8,7 +8,7 @@
   story: {
     html: `<p>짙은 안개 낀 산 위에 서 있다고 상상해 봐요. 앞이 전혀 안 보이는데 가장 낮은 골짜기까지 내려가야 해요.</p>
     <p style="margin:0">방법은 하나예요. <b>발밑의 경사</b>를 느끼고, 내리막 쪽으로 <b>한 걸음</b> 내딛기. 그리고 다시 경사를 느끼고 한 걸음. 기계가 손실을 줄이는 방법도 정확히 이거예요.</p>`,
-    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="0" y="0" width="220" height="170" rx="14" fill="#dfe6ff"/><path d="M0 120C40 40 70 30 100 80S150 150 220 60V170H0Z" fill="#1f3bd6"/><path d="M0 140C50 90 90 100 120 130S180 160 220 110V170H0Z" fill="#14171f" opacity=".85"/><circle cx="78" cy="44" r="11" fill="#ffc933" stroke="#14171f" stroke-width="3"/><path d="M92 50l18 14" stroke="#ff5a4e" stroke-width="4" stroke-linecap="round"/><path d="M106 66l6 -9l-10 2z" fill="#ff5a4e"/></svg>`
+    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="0" y="0" width="220" height="170" rx="14" fill="#eceffd"/><path d="M0 120C40 40 70 30 100 80S150 150 220 60V170H0Z" fill="#3451ff"/><path d="M0 140C50 90 90 100 120 130S180 160 220 110V170H0Z" fill="#14171f" opacity=".85"/><circle cx="78" cy="44" r="11" fill="#f5c542" stroke="#14171f" stroke-width="3"/><path d="M92 50l18 14" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><path d="M106 66l6 -9l-10 2z" fill="#e5484d"/></svg>`
   },
   concept: [
     { h: '기울기는 방향을 알려 줘요', html: `<p>지난 레슨에서 손실은 파라미터에 따라 달라졌어요. 파라미터를 가로축, 손실을 세로축에 그리면 산과 골짜기 모양이 나와요. 우리가 원하는 곳은 가장 낮은 골짜기예요.</p>

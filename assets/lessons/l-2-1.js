@@ -8,7 +8,7 @@
   story: {
     html: `<p>담임 선생님이 반 학생 13명의 <b>공부 시간</b>과 <b>시험 점수</b>를 표로 정리했어요. 다음 학기에 "4시간 공부하면 몇 점쯤 나올까?"를 미리 말해 주고 싶대요.</p>
     <p style="margin:0">점들 사이로 자를 하나 대고 선을 그으면 될 것 같은데, <b>어떤 선이 제일 좋은 선</b>일까요? 사람마다 다르게 그을 텐데, 누구 선이 더 나은지 숫자로 정할 수 있어야 해요.</p>`,
-    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="8" y="8" width="204" height="154" rx="12" fill="#fff" stroke="#14171f" stroke-width="3"/><path d="M30 140H196M30 140V24" stroke="#14171f" stroke-width="3"/>${[[45,120],[60,112],[72,116],[84,100],[100,98],[112,86],[124,90],[140,80],[152,66],[164,70],[180,52]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#1f3bd6"/>`).join('')}<rect x="26" y="112" width="172" height="12" rx="3" transform="rotate(-21 112 118)" fill="#ffc933" stroke="#14171f" stroke-width="2.5"/></svg>`
+    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="8" y="8" width="204" height="154" rx="12" fill="#fff" stroke="#14171f" stroke-width="3"/><path d="M30 140H196M30 140V24" stroke="#14171f" stroke-width="3"/>${[[45,120],[60,112],[72,116],[84,100],[100,98],[112,86],[124,90],[140,80],[152,66],[164,70],[180,52]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#3451ff"/>`).join('')}<rect x="26" y="112" width="172" height="12" rx="3" transform="rotate(-21 112 118)" fill="#f5c542" stroke="#14171f" stroke-width="2.5"/></svg>`
   },
   concept: [
     { h: '모델은 예측하는 함수예요', html: `<p>"공부 시간을 넣으면 점수를 내놓는 규칙"을 <b>모델</b>이라고 불러요. 가장 단순한 모델은 직선이에요.</p>

@@ -8,7 +8,7 @@
   story: {
     html: `<p>새로 나온 "기억력 영양제"를 먹고 단어 시험 점수가 50점에서 80점이 됐어요. 영양제 덕분일까요?</p>
     <p style="margin:0">알고 보니 이번 시험은 <b>객관식</b>이었고 지난번은 주관식이었어요. 그리고 영양제를 안 먹은 친구들도 <b>똑같이 30점</b> 올랐대요. 점수가 오른 건 사실이지만, 영양제 덕분이라는 증거는 하나도 없어요. AI 실험에서도 똑같은 일이 생겨요.</p>`,
-    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="10" y="12" width="140" height="146" rx="10" fill="#fff" stroke="#14171f" stroke-width="3"/><path d="M30 40h80M30 62h96M30 84h70M30 106h88" stroke="#c4cbe0" stroke-width="6" stroke-linecap="round"/><text x="34" y="146" font-size="30" font-weight="700" fill="#e2412f">80</text><circle cx="160" cy="98" r="40" fill="#ffc933" stroke="#14171f" stroke-width="4"/><circle cx="160" cy="98" r="18" fill="none" stroke="#14171f" stroke-width="6"/><path d="M173 111l26 26" stroke="#14171f" stroke-width="9" stroke-linecap="round"/></svg>`
+    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="10" y="12" width="140" height="146" rx="10" fill="#fff" stroke="#14171f" stroke-width="3"/><path d="M30 40h80M30 62h96M30 84h70M30 106h88" stroke="#c4cbe0" stroke-width="6" stroke-linecap="round"/><text x="34" y="146" font-size="30" font-weight="700" fill="#e5484d">80</text><circle cx="160" cy="98" r="40" fill="#f5c542" stroke="#14171f" stroke-width="4"/><circle cx="160" cy="98" r="18" fill="none" stroke="#14171f" stroke-width="6"/><path d="M173 111l26 26" stroke="#14171f" stroke-width="9" stroke-linecap="round"/></svg>`
   },
   concept: [
     { h: '점수가 오르는 이유는 여러 가지예요', html: `<p>모델에게 우리 학교 규칙집을 공부시킨 뒤 시험을 봤더니 점수가 올랐어요. 가능한 이유를 모두 적어 보면 이래요.</p>

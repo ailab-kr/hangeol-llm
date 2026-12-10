@@ -8,7 +8,7 @@
   story: {
     html: `<p>자전거로 언덕길을 오르다 보면 "경사 10%" 표지판을 볼 때가 있어요. 가로로 100m 가는 동안 높이가 10m 오른다는 뜻이에요.</p>
     <p style="margin:0">같은 언덕이라도 어떤 곳은 숨이 차게 가파르고, 꼭대기 근처는 거의 평평해요. <b>지금 이 자리가 얼마나 가파른지</b>를 숫자 하나로 말할 수 있을까요? 그 숫자가 기울기예요. 그리고 기계가 배우는 방향도 이 숫자가 알려 줘요.</p>`,
-    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="0" y="0" width="220" height="170" rx="14" fill="#dfe6ff"/><path d="M0 150C50 150 80 60 130 50S200 90 220 100V170H0Z" fill="#00a06b"/><path d="M0 150C50 150 80 60 130 50S200 90 220 100" fill="none" stroke="#14171f" stroke-width="3"/><circle cx="84" cy="96" r="9" fill="#ffc933" stroke="#14171f" stroke-width="3"/><rect x="146" y="12" width="58" height="34" rx="5" fill="#ffc933" stroke="#14171f" stroke-width="3"/><path d="M154 38l40-18v18z" fill="#14171f"/><path d="M175 46v26" stroke="#14171f" stroke-width="4"/><text x="152" y="30" font-size="12" font-weight="700" fill="#14171f">10%</text></svg>`
+    art: `<svg viewBox="0 0 220 170" aria-hidden="true"><rect x="0" y="0" width="220" height="170" rx="14" fill="#eceffd"/><path d="M0 150C50 150 80 60 130 50S200 90 220 100V170H0Z" fill="#00a06b"/><path d="M0 150C50 150 80 60 130 50S200 90 220 100" fill="none" stroke="#14171f" stroke-width="3"/><circle cx="84" cy="96" r="9" fill="#f5c542" stroke="#14171f" stroke-width="3"/><rect x="146" y="12" width="58" height="34" rx="5" fill="#f5c542" stroke="#14171f" stroke-width="3"/><path d="M154 38l40-18v18z" fill="#14171f"/><path d="M175 46v26" stroke="#14171f" stroke-width="4"/><text x="152" y="30" font-size="12" font-weight="700" fill="#14171f">10%</text></svg>`
   },
   concept: [
     { h: '기울기 = 세로 변화 ÷ 가로 변화', html: `<p>두 지점 사이에서 가로로 움직인 거리를 <b>Δx</b>(델타 엑스), 그동안 세로로 변한 높이를 <b>Δy</b>라고 써요. Δ는 "변화량"이라는 뜻의 기호예요.</p>
