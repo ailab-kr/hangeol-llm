@@ -255,7 +255,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
         <div class="hgi-col"><div class="hgi-p"><h4>다음에 올 낱말 후보 ${EX}</h4><div class="hgi-bars" data-cd></div></div>
           <div class="hgi-ctl"><button type="button" class="btn pri" data-pl>한 낱말씩 말하기 ▶</button><button type="button" class="btn" data-st>한 낱말만</button><button type="button" class="btn" data-re>처음부터</button></div></div></div>
       <div class="hgi-p" aria-live="polite"><p data-msg></p></div>
-      <div class="hgi-p"><h4>논란의 46일</h4><svg class="hgi-svg" viewBox="0 0 340 74" data-tl role="img" aria-label="6월 6일 휴직, 6월 11일 보도, 7월 22일 해고"></svg></div>
+      <div class="hgi-p"><h4>논란의 46일</h4><svg class="hgi-svg" viewBox="0 0 340 88" data-tl role="img" aria-label="6월 6일 휴직, 6월 11일 보도, 7월 22일 해고"></svg></div>
       <p class="hgi-src">사건과 날짜: Fortune(2022-06-12), Bloomberg(2022-06-13), NBC News(2022-07-23). 여기서 말하는 모델은 앞 낱말 하나만 보고 다음 낱말을 고르는 아주 작은 단순화한 예시예요. 실제 LaMDA는 훨씬 크고 긴 문맥을 보지만, ‘학습한 글에서 그럴듯한 다음 말을 고른다’는 원리는 같아요.</p></div>`;
     const $ = s => el.querySelector(s);
     const next = () => { const last = out[out.length - 1], m = M[last] || { '■': 1 }, tot = Object.values(m).reduce((a, b) => a + b, 0); cand = Object.entries(m).map(([w, c]) => ({ w, p: c / tot })).sort((a, b) => b.p - a.p); };
@@ -275,7 +275,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
     const E = ((x.viz && x.viz.data && x.viz.data.events) || []).slice(0, 3), t0 = Date.parse('2022-06-01'), t1 = Date.parse('2022-07-31'), X = d => 16 + (Date.parse(d) - t0) / (t1 - t0) * 308;
     let o = '<line x1="16" x2="324" y1="30" y2="30" stroke="var(--bg3)" stroke-width="4" stroke-linecap="round"/>';
     if (E.length >= 3) o += `<line x1="${X(E[0].date)}" x2="${X(E[2].date)}" y1="30" y2="30" stroke="var(--blue)" stroke-width="4"/><text x="${(X(E[0].date) + X(E[2].date)) / 2}" y="20" text-anchor="middle" font-size="11" fill="var(--ink)">46일</text>`;
-    E.forEach((e, i) => { o += `<circle cx="${X(e.date)}" cy="30" r="6" fill="${i === 1 ? 'var(--yel)' : 'var(--blue)'}"/><text x="${clamp(X(e.date), 40, 300)}" y="${i === 1 ? 66 : 52}" text-anchor="middle" font-size="10" fill="var(--ink2)">${e.date.slice(5).replace('-', '.')} ${esc(e.label.replace(/^구글, /, ''))}</text>`; });
+    E.forEach((e, i) => { const last = i === E.length - 1; o += `<circle cx="${X(e.date)}" cy="30" r="6" fill="${i === 1 ? 'var(--yel)' : 'var(--blue)'}"/><text x="${last ? X(e.date) + 6 : X(e.date) - 6}" y="${[52, 67, 82][i]}" text-anchor="${last ? 'end' : 'start'}" font-size="10" fill="var(--ink2)">${e.date.slice(5).replace('-', '.')} ${esc(e.label.replace(/^구글, /, ''))}</text>`; });
     $('[data-tl]').innerHTML = o;
     next(); paint();
   };
@@ -297,7 +297,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
       { k: '마이크로소프트 투자', who: '마이크로소프트 공식 발표', how: '공식 발표지만 금액은 ‘여러 해에 걸친 수십억 달러 규모’라고만 밝혔어요.' }];
     let t = 30, qi = -1;
     el.innerHTML = `<div class="hgi">
-      <div class="hgi-p"><svg class="hgi-svg" viewBox="0 0 340 220" data-ch role="img"></svg>
+      <div class="hgi-p"><svg class="hgi-svg" viewBox="0 0 340 228" data-ch role="img"></svg>
         <div class="hgi-leg"><span><i style="background:var(--blue)"></i>ChatGPT (점 = 보도된 수치)</span><span><i style="background:var(--ink2)"></i>틱톡 · 인스타그램 (도착 시점만 자료, 곡선 모양은 단순화)</span></div></div>
       <div class="hgi-two"><div class="hgi-col"><div class="hgi-sl"><label for="hgi-cg-t">출시 후 <span data-tv></span></label><input id="hgi-cg-t" type="range" min="0" max="30" step="0.25" value="30" data-t></div>
           <div class="hgi-ctl"><button type="button" class="btn pri" data-pl>출발 ▶</button></div></div>
@@ -312,11 +312,15 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
     const curve = (M, upto) => { const p = []; for (let k = 0; k <= 40; k++) { const m = M * k / 40; if (m > upto) break; p.push(`${p.length ? 'L' : 'M'}${X(m).toFixed(1)} ${Y(100 * Math.pow(m / M, 1.5)).toFixed(1)}`); } return p.join(''); };
     const paint = () => {
       let o = [0, 50, 100].map(v => `<line x1="40" x2="330" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bg3)"/><text x="34" y="${Y(v) + 4}" text-anchor="end" font-size="10" fill="var(--ink2)">${v ? (v === 100 ? '1억' : '5천만') : '0'}</text>`).join('');
-      [1, 2, 6, 9, 12, 24, 30].forEach(m => { o += `<text x="${X(m)}" y="204" text-anchor="middle" font-size="10" fill="var(--ink2)">${m}</text>`; }); o += '<text x="330" y="218" text-anchor="end" font-size="10" fill="var(--ink2)">출시 후 개월 (앞쪽을 넓게 그린 눈금)</text>';
+      [1, 2, 6, 9, 12, 24, 30].forEach(m => { o += `<text x="${X(m)}" y="204" text-anchor="middle" font-size="10" fill="var(--ink2)">${m}</text>`; }); o += '<text x="330" y="222" text-anchor="end" font-size="10" fill="var(--ink2)">출시 후 개월 (앞쪽을 넓게 그린 눈금)</text>';
       o += `<line x1="${X(t)}" x2="${X(t)}" y1="20" y2="188" stroke="var(--ink2)" stroke-dasharray="3 3" opacity=".6"/>`;
+      const LB = [];
       R.forEach((q, i) => { const m = Math.min(t, q.m), v = 100 * Math.pow(m / q.m, 1.5); o += `<path d="${curve(q.m, t)}" fill="none" stroke="${q.c}" stroke-width="${i ? 2.2 : 3.2}"${i ? ' stroke-dasharray="5 4"' : ''}/>`;
-        o += `<circle cx="${X(m)}" cy="${Y(v)}" r="${i ? 5 : 6.5}" fill="${t >= q.m ? 'var(--yel)' : q.c}" stroke="var(--bg)" stroke-width="1.5"/><text x="${clamp(X(m) + 8, 40, 300)}" y="${Y(v) - 8 - i * 2}" font-size="11" fill="var(--ink)">${q.n}</text>`; });
-      PTS.forEach(p => { if (p.m <= t) o += `<circle cx="${X(p.m)}" cy="${Y(p.v)}" r="3.2" fill="var(--blue)"/><text x="${X(p.m) + 6}" y="${Y(p.v) + 14}" font-size="9.5" fill="var(--ink2)">${p.t}</text>`; });
+        const got = t >= q.m, lx = got ? X(q.m) : X(m) + 8, anc = got ? (i === 2 ? 'end' : 'middle') : (lx > 270 ? 'end' : 'start');
+        o += `<circle cx="${X(m)}" cy="${Y(v)}" r="${i ? 5 : 6.5}" fill="${got ? 'var(--yel)' : q.c}" stroke="var(--bg)" stroke-width="1.5"/>`;
+        LB.push({ x: got ? (i === 2 ? 330 : lx) : (anc === 'end' ? X(m) - 8 : lx), y: got ? Y(100) - 10 : Y(v) - 9, anc, n: q.n, got }); });
+      LB.forEach((a, i) => { for (let j = 0; j < i; j++) { const b = LB[j]; if (Math.abs(a.y - b.y) < 14 && !(a.got && b.got)) a.y = b.y - 14; } a.y = Math.max(12, a.y); o += `<text x="${a.x}" y="${a.y}" text-anchor="${a.anc}" font-size="11" fill="var(--ink)">${a.n}</text>`; });
+      PTS.forEach((p, j) => { if (p.m <= t) o += `<circle cx="${X(p.m)}" cy="${Y(p.v)}" r="3.2" fill="var(--blue)"/>${j < 2 ? `<text x="${X(p.m) + 7}" y="${Y(p.v) - 5}" font-size="9.5" fill="var(--ink)">${p.t}</text>` : ''}`; });
       $('[data-ch]').innerHTML = o; $('[data-ch]').setAttribute('aria-label', `출시 후 ${ko(t, 1)}개월: ${R.filter(q => t >= q.m).map(q => q.n).join(', ') || '아직 아무도'} 1억 명 도달`);
       $('[data-tv]').textContent = `${ko(t, 1)}개월`; $('[data-t]').setAttribute('aria-valuetext', `${ko(t, 1)}개월`);
       $('[data-rd]').innerHTML = R.map(q => `<div><b>${t >= q.m ? '1억 도달' : '달리는 중'}</b><span>${q.n} · ${q.m >= 12 ? '약 2년 반' : '약 ' + q.m + '개월'}</span></div>`).join('');
@@ -431,7 +435,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
           <div class="hgi-p" aria-live="polite"><div class="hgi-big" data-acc></div><p class="small" style="margin:4px 0 0" data-msg></p></div>
           <div class="hgi-ctl"><button type="button" class="btn" data-re>다른 시험지</button></div></div></div>
       <div class="hgi-two"><div class="hgi-p"><h4>MMLU 점수 — 같은 잣대였을까?</h4><div class="hgi-bars" data-mb></div><p class="small" style="margin:8px 0 0">제미나이 울트라의 90.0%는 ‘여러 번 생각하고 고르는’ 새 측정 방식으로 잰 점수예요. 위 실험처럼 방식만 바꿔도 점수가 오를 수 있어서, 다른 방식으로 잰 GPT-4 점수와 바로 비교하기 어려워요.</p></div>
-        <div class="hgi-p"><h4>같은 달 Mixtral: 전문가 8명 중 2명만 일하기</h4><svg class="hgi-svg" viewBox="0 0 300 120" data-mx role="img"></svg>
+        <div class="hgi-p"><h4>같은 달 Mixtral: 전문가 8명 중 2명만 일하기</h4><svg class="hgi-svg" viewBox="0 0 300 128" data-mx role="img"></svg>
           <div class="hgi-ctl" style="margin-top:6px"><button type="button" class="btn" data-mp>토큰 흘려보내기 ▶</button><span class="small" data-mt></span></div></div></div>
       <p class="hgi-src">MMLU 점수와 측정 방식에 대한 설명: 구글 발표(2023-12-06), Gemini 기술 보고서 arXiv 2312.11805(k개 생각을 뽑아 고르는 방식, 예: 8개·32개). GPT-4 86.4%: arXiv 2303.08774. Mixtral 구조(전문가 8묶음, 토큰마다 2개 선택, 46.7B 중 12.9B 사용): Mistral AI(2023-12-11). 다수결 실험과 전문가 선택 그림은 단순화한 예시예요.</p></div>`;
     const $ = s => el.querySelector(s);
@@ -451,7 +455,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
       $('[data-mb]').innerHTML = bars(it.map(q => ({ n: q.name, v: +q.value, hi: /제미나이/.test(q.name) })), 100, v => ko(v, 1) + '%');
     };
     const mx = () => { let o = ''; for (let e = 0; e < 8; e++) { const on = picks.includes(e); o += `<rect x="${6 + e * 36.5}" y="58" width="32" height="46" rx="8" fill="${on ? 'var(--blueb)' : 'var(--bg3)'}"/><text x="${22 + e * 36.5}" y="86" text-anchor="middle" font-size="11" fill="${on ? '#fff' : 'var(--ink2)'}">${e + 1}</text>`; if (on) o += `<path d="M150 34 L${22 + e * 36.5} 56" stroke="var(--blue)" stroke-width="2"/>`; }
-      o += `<rect x="110" y="10" width="80" height="24" rx="12" fill="${ti >= 0 ? 'var(--yel)' : 'var(--bg3)'}"/><text x="150" y="26" text-anchor="middle" font-size="11.5" fill="${ti >= 0 ? '#14171f' : 'var(--ink)'}">${ti >= 0 ? esc(WORDS[ti]) : '토큰'}</text><text x="296" y="118" text-anchor="end" font-size="10" fill="var(--ink2)">전문가(같은 층의 피드포워드 묶음)</text>`;
+      o += `<rect x="110" y="10" width="80" height="24" rx="12" fill="${ti >= 0 ? 'var(--yel)' : 'var(--bg3)'}"/><text x="150" y="26" text-anchor="middle" font-size="11.5" fill="${ti >= 0 ? '#14171f' : 'var(--ink)'}">${ti >= 0 ? esc(WORDS[ti]) : '토큰'}</text><text x="296" y="121" text-anchor="end" font-size="10" fill="var(--ink2)">전문가(같은 층의 피드포워드 묶음)</text>`;
       $('[data-mx]').innerHTML = o; $('[data-mx]').setAttribute('aria-label', ti >= 0 ? `토큰 ‘${WORDS[ti]}’은 전문가 ${picks.map(v => v + 1).join('번과 ')}번으로` : '전문가 8개');
       $('[data-mt]').textContent = ti >= 0 ? `이 토큰이 쓴 파라미터 약 12.9B / 전체 46.7B` : '';
     };
@@ -535,7 +539,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
       const T = Math.pow(10, lt), tpp = T / 8e9, mult = T / 2e11;
       let o = `<line x1="30" x2="326" y1="170" y2="170" stroke="var(--bg3)" stroke-width="2"/><path d="M${X(LO)} ${Y(LO)} L${X(HI)} ${Y(HI)}" stroke="var(--bg3)" stroke-width="3"/><path d="M${X(LO)} ${Y(LO)} L${X(lt)} ${Y(lt)}" stroke="var(--blue)" stroke-width="3.5"/>`;
       [[11.301, '친칠라 최적'], [12.301, '2조'], [13.176, '15조']].forEach(([l, t]) => { o += `<line x1="${X(l)}" x2="${X(l)}" y1="30" y2="170" stroke="var(--ink2)" stroke-dasharray="3 3" opacity=".5"/><text x="${X(l)}" y="186" text-anchor="middle" font-size="10" fill="var(--ink2)">${t}</text>`; });
-      o += `<circle cx="${X(lt)}" cy="${Y(lt)}" r="7" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.2"/><text x="30" y="20" font-size="10.5" fill="var(--ink2)">↑ 성능 (모양은 단순화)</text><text x="326" y="198" text-anchor="end" font-size="10" fill="var(--ink2)">읽힌 토큰 (로그 눈금) →</text>`;
+      o += `<circle cx="${X(lt)}" cy="${Y(lt)}" r="7" fill="var(--yel)" stroke="var(--ink)" stroke-width="1.2"/><text x="30" y="20" font-size="10.5" fill="var(--ink2)">↑ 성능 (모양은 단순화)</text><text x="326" y="20" text-anchor="end" font-size="10" fill="var(--ink2)">가로: 읽힌 토큰 (로그 눈금)</text>`;
       $('[data-ch]').innerHTML = o; $('[data-ch]').setAttribute('aria-label', `8B 모델이 ${ko(T / 1e12, 2)}조 토큰을 읽을 때, 친칠라 최적의 ${ko(mult, 1)}배`);
       $('[data-tv]').textContent = T >= 1e12 ? `${ko(T / 1e12, 1)}조 토큰` : `${ko(T / 1e8, 0)}억 토큰`; $('[data-t]').setAttribute('aria-valuetext', $('[data-tv]').textContent);
       $('[data-big]').innerHTML = `${ko(tpp, 0)}개<small>파라미터 하나당 읽은 토큰</small>`;
@@ -570,11 +574,12 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
         <div class="hgi-p"><h4>초당 30토큰은 이 정도 속도</h4><div class="hgi-ctl"><button type="button" class="btn" data-ty>써 보기 ▶</button></div><p data-tx style="min-height:3.2em;margin-top:8px;font-size:16px" aria-live="off"></p><p class="small" style="margin:0">문장과 토큰 나눔은 단순화한 예시예요.</p></div></div>
       <p class="hgi-src">세 갈래 설계·지원 기기: Apple Newsroom(2024-06-10). 기기 안 모델 약 30억 파라미터, 2·4비트 혼합 평균 3.7비트, 아이폰 15 Pro에서 초당 30토큰: Apple Machine Learning Research(2024-06-10). 요청 카드와 정답 길은 설계 원칙을 따른 단순화한 예시예요. 실제로는 시스템이 길을 정해요.</p></div>`;
     const $ = s => el.querySelector(s);
-    const flow = () => { const P = [[60, 64], [190, 64], [300, 64]]; let o = '';
-      P.forEach(([cx, cy], i) => { o += `<rect x="${cx - 46}" y="${cy - 32}" width="92" height="64" rx="${i ? 18 : 12}" fill="${fly && fly.d === i ? 'color-mix(in srgb,var(--blue) 22%,var(--bg))' : 'var(--bg3)'}"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">${D[i]}</text>`; });
-      o += '<path d="M106 64 H144" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="4 4"/><path d="M70 32 Q180 0 290 32" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="4 4"/><text x="180" y="12" text-anchor="middle" font-size="10" fill="var(--ink2)">사용자에게 먼저 허락을 물어요</text><text x="190" y="110" text-anchor="middle" font-size="10" fill="var(--ink2)">데이터 저장 안 함(애플 발표)</text>';
-      if (fly) { const t = clamp(fly.t, 0, 1), tx = P[fly.d][0], xx = 60 + (tx - 60) * t, yy = fly.d === 2 ? 34 - Math.sin(t * Math.PI) * 18 : fly.d === 1 ? 64 : 64 - Math.sin(t * Math.PI) * 10; o += `<circle cx="${xx}" cy="${yy}" r="7" fill="var(--yel)"/>`; }
-      $('[data-fl]').innerHTML = o; };
+    const flow = () => { const P = [[54, 66], [170, 66], [286, 66]], L = [['기기 안'], ['프라이빗', '클라우드'], ['ChatGPT', '(허락 후)']]; let o = '';
+      let tx2 = '';
+      P.forEach(([cx, cy], i) => { o += `<rect x="${cx - 46}" y="${cy - 28}" width="92" height="56" rx="${i ? 18 : 12}" fill="${fly && fly.d === i ? 'color-mix(in srgb,var(--blue) 22%,var(--bg))' : 'var(--bg3)'}"/>`; tx2 += L[i].map((t, j) => `<text x="${cx}" y="${cy + 4 + (j - (L[i].length - 1) / 2) * 18}" text-anchor="middle" font-size="11.5" font-weight="${j ? 500 : 700}" fill="var(--ink)">${t}</text>`).join(''); });
+      o += '<path d="M100 66 H124" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="4 4"/><path d="M62 36 Q170 4 278 36" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="4 4"/><text x="170" y="12" text-anchor="middle" font-size="10" fill="var(--ink2)">사용자에게 먼저 허락을 물어요</text><text x="170" y="110" text-anchor="middle" font-size="10" fill="var(--ink2)">데이터 저장 안 함(애플 발표)</text>';
+      if (fly && fly.d > 0) { const t = clamp(fly.t, 0, 1); o += `<path d="${fly.d === 1 ? 'M100 66 H124' : 'M62 36 Q170 4 278 36'}" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-dasharray="${fly.d === 1 ? 24 : 240}" stroke-dashoffset="${((1 - t) * (fly.d === 1 ? 24 : 240)).toFixed(1)}"/>`; }
+      $('[data-fl]').innerHTML = o + tx2; };
     const list = () => {
       let right = 0, done = 0;
       $('[data-rq]').innerHTML = R.map((r, i) => { const c = ch[i], ok = c === r.a; if (c >= 0) { done++; if (ok) right++; }
@@ -617,7 +622,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
       $('[data-ct]').innerHTML = `<div><b>${fin ? (think ? '정답' : '오답') : '—'}</b><span>결과</span></div><div><b>${fin ? '약 ' + ko(Math.round(tok / 2), 0) : '—'}</b><span>쓴 토큰 수(어림)</span></div>`; };
     const tl = () => { const E = (x.viz && x.viz.data && x.viz.data.events) || [], t0 = Date.parse('2024-09-01'), t1 = Date.parse('2025-04-15'), X = d => 14 + (Date.parse(d) - t0) / (t1 - t0) * 312;
       let o = '<line x1="14" x2="326" y1="40" y2="40" stroke="var(--bg3)" stroke-width="4" stroke-linecap="round"/>';
-      E.forEach((e, i) => { const xx = X(e.date), last = i === E.length - 1; o += `<circle cx="${xx}" cy="40" r="${last ? 8 : 6}" fill="${last ? 'var(--yel)' : 'var(--blue)'}"/><text x="${clamp(xx, 30, 300)}" y="${i % 2 ? 72 : 22}" text-anchor="middle" font-size="10" fill="var(--ink)">${esc(e.label.replace(/ \(.*\)$/, ''))}</text><text x="${clamp(xx, 30, 300)}" y="${i % 2 ? 86 : 10}" text-anchor="middle" font-size="9" fill="var(--ink2)">${e.date.slice(2, 7).replace('-', '.')}</text>`; });
+      E.forEach((e, i) => { const xx = X(e.date), last = i === E.length - 1; o += `<circle cx="${xx}" cy="40" r="${last ? 8 : 6}" fill="${last ? 'var(--yel)' : 'var(--blue)'}"/><text x="${clamp(xx, 30, 300)}" y="${i % 2 ? 66 : 27}" text-anchor="middle" font-size="10" fill="var(--ink)">${esc(e.label.replace(/ \(.*\)$/, ''))}</text><text x="${clamp(xx, 30, 300)}" y="${i % 2 ? 88 : 12}" text-anchor="middle" font-size="9" fill="var(--ink2)">${e.date.slice(2, 7).replace('-', '.')}</text>`; });
       $('[data-tl]').innerHTML = o; $('[data-tl]').setAttribute('aria-label', E.map(e => e.date + ' ' + e.label).join(', ')); };
     const tk = ticker(el, api, dt => { const z = PZ[pi], end = think ? z.th.length + 0.5 : 0.4; k = Math.min(end, k + dt * (think ? 1.3 : 2)); paint(); if (k >= end) return false; });
     const go = () => { const z = PZ[pi]; if (still()) { k = think ? z.th.length + 0.5 : 0.4; paint(); return; } k = 0; paint(); tk.start(); };
