@@ -372,7 +372,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
      87 FR 62186 (2022-10-13) ECCN 3A090.a: ICs with "aggregate bidirectional transfer rate over all inputs and outputs of 600 Gbyte/s or more"
      AND bit length × TOPS ("processing performance") of 4800 or more. 88 FR 73458 (2023-10-25) revised 3A090.a to TPP ≥ 4800, or TPP ≥ 1600
      with performance density ≥ 5.92 (density rule not modelled here). Chips (NVIDIA datasheets): A100 312 TFLOPS dense FP16 tensor, NVLink 600 GB/s;
-     A800 same compute, NVLink 400 GB/s (made for China after the 2022 rule; blocked under the 2023 rule, Tom's Hardware 2023-10);
+     A800 same compute, NVLink 400 GB/s (Lenovo Press LP1813; made for China after the 2022 rule; blocked under the 2023 rule, Tom's Hardware 2023-10);
      H100 SXM 989 TFLOPS dense FP16, NVLink 900 GB/s. TPP here = FP16 TFLOPS × 16 (simplified).
      ====================================================================== */
   const CHIPS = [{ n: 'A100', f: 312, b: 600 }, { n: 'A800', f: 312, b: 400 }, { n: 'H100', f: 989, b: 900 }];
@@ -388,7 +388,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
           <div class="hge-sl"><label for="hge-cb">칩끼리 잇는 속도 (GB/s) <span data-bv></span></label><input id="hge-cb" type="range" min="0" max="1000" step="10" value="600" data-b></div>
           <div class="hge-p" aria-live="polite" data-vd></div></div></div>
       <div class="hge-chips" aria-label="시행 순서">${ev.map(e => `<span class="hge-ex" style="margin:0;font-size:13px;padding:4px 10px;white-space:normal">${esc(e.date)} · ${esc(e.label)}</span>`).join('')}</div>
-      <p class="hge-src">‘처리 성능’은 FP16 TFLOPS×16비트로 단순하게 계산했고, 2023년 규칙의 ‘성능 밀도’ 조건(TPP 1,600 이상이면서 밀도 5.92 이상)은 그리지 않았어요. 기준값: 미 연방관보 87 FR 62186(2022-10-13) ECCN 3A090.a, 88 FR 73458(2023-10-25) · 칩 수치: NVIDIA A100·A800·H100 데이터시트 · A800·H800 수출 금지: Tom's Hardware(2023-10).</p></div>`;
+      <p class="hge-src">‘처리 성능’은 FP16 TFLOPS×16비트로 단순하게 계산했고, 2023년 규칙의 ‘성능 밀도’ 조건(TPP 1,600 이상이면서 밀도 5.92 이상)은 그리지 않았어요. 기준값: 미 연방관보 87 FR 62186(2022-10-13) ECCN 3A090.a, 88 FR 73458(2023-10-25) · 칩 수치: NVIDIA A100 데이터시트(FP16 312 TFLOPS, NVLink 600GB/s), H100 SXM 사양(희소성 없이 989 TFLOPS, NVLink 900GB/s), A800 NVLink 400GB/s: Lenovo Press LP1813 · A800·H800 수출 금지: Tom's Hardware(2023-10), NVIDIA SEC 공시(2023-10-17).</p></div>`;
     const $ = s => el.querySelector(s), svg = $('[data-ch]');
     const L = 42, R = 12, T = 12, B = 34, W = 340, H = 250, sx = v => L + v / 1000 * (W - L - R), sy = v => T + (1 - v / 1100) * (H - T - B);
     const blocked = (ff, bb) => ff * 16 >= 4800 && (rule === 2023 || bb >= 600);
@@ -442,7 +442,7 @@ window.HGN_SPECIAL = window.HGN_SPECIAL || {};
         <div class="hge-p"><svg class="hge-svg" viewBox="0 0 300 220" data-rl role="img"></svg></div></div>
       <h3>그만큼 계산하려면 GPU가 얼마나? ${EX}</h3>
       <div class="hge-two"><div class="hge-sl"><label for="hge-cg">H100 GPU 수 <span data-gv></span></label><input id="hge-cg" type="range" min="2" max="5.3" step="0.01" value="4" data-g></div><div class="hge-p"><p class="hge-big" data-days></p><p class="small" data-dm></p></div></div>
-      <p class="hge-src">6×파라미터×토큰은 널리 쓰는 어림셈이에요(Kaplan 외 2020). GPT-3 3.14×10²³: Brown 외(2020) · Llama 3.1 405B 3.8×10²⁵·15.6조 토큰: Meta “The Llama 3 Herd of Models”(2024) · H100 BF16 989 TFLOPS: NVIDIA 데이터시트 · 이용률 40%는 가정이에요. 기준선: 행정명령 14110(2023-10-30).</p></div>`;
+      <p class="hge-src">6×파라미터×토큰은 널리 쓰는 어림셈이에요(Kaplan 외 2020). GPT-3 3.14×10²³: Brown 외(2020, arXiv 2005.14165 부록 D) · Llama 3.1 405B 3.8×10²⁵·15.6조 토큰: Meta “The Llama 3 Herd of Models”(2024, arXiv 2407.21783) · H100 SXM BF16 989 TFLOPS(희소성 없이, 희소성 포함 1,979의 절반): NVIDIA H100 사양 · 이용률 40%는 가정이에요. 기준선: 행정명령 14110(2023-10-30).</p></div>`;
     const $ = s => el.querySelector(s);
     const big = v => v >= 1e12 ? ko(v / 1e12, 1) + '조' : v >= 1e8 ? ko(v / 1e8, 0) + '억' : ko(v, 0);
     const draw = () => {
