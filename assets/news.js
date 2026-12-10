@@ -12,9 +12,22 @@ window.HGN = (function () {
   const CAT = { research: '연구', model: '모델', product: '제품', open: '공개 모델', hardware: '하드웨어', policy: '정책', safety: '안전', industry: '산업', science: '과학' };
   const MON = m => `${+m}월`;
   const fmt = v => { if (v == null || isNaN(v)) return String(v); const a = Math.abs(v); if (a >= 1e12) return +(v / 1e12).toFixed(a >= 1e13 ? 0 : 1) + '조'; if (a >= 1e8) return +(v / 1e8).toFixed(a >= 1e9 ? 0 : 1) + '억'; if (a >= 1e4) return +(v / 1e4).toFixed(a >= 1e5 ? 0 : 1) + '만'; return (+v.toFixed(2)).toLocaleString('ko-KR'); };
-  let N = [], byId = {}, cleanup = [];
-  const load = () => { N = (window.NEWS || []).slice().sort((a, b) => a.id.localeCompare(b.id)); byId = Object.fromEntries(N.map(x => [x.id, x])); };
+  let N = [], byId = {}, cleanup = [], deg = {};
+  const load = () => {
+    N = (window.NEWS || []).slice().sort((a, b) => a.id.localeCompare(b.id)); byId = Object.fromEntries(N.map(x => [x.id, x]));
+    deg = {}; N.forEach(x => ((x.context && x.context.links) || []).forEach(l => { if (byId[l] && l !== x.id) { deg[l] = (deg[l] || 0) + 1; deg[x.id] = (deg[x.id] || 0) + 1; } }));
+  };
   const eraOf = id => ERAS.find(e => e.id === id) || { id, name: id, q: '' };
+  const dot = id => id.replace('-', '.');
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const first = s => { const m = String(s || '').match(/^[\s\S]*?[.!?](?=\s|$)/); return (m ? m[0] : String(s || '')).trim(); };
+  const art = id => (window.HGN_ART || {})[id] ? HGN_ART[id]() : '';
+  const eraMonths = id => N.filter(x => x.era === id);
+  const liveEras = () => ERAS.filter(e => N.some(x => x.era === e.id));
+  const topLessons = (xs, k) => { const c = {}; xs.forEach(x => (x.lessons || []).forEach(l => c[l] = (c[l] || 0) + 1)); return Object.keys(c).sort((a, b) => c[b] - c[a] || a.localeCompare(b)).slice(0, k); };
+  const lessonLinks = ls => { const T = window.HG_LESSON_TITLE || {}; return ls.map(l => `<a class="btn" href="#${esc(l)}">${esc(T[l] || l)}</a>`).join(''); };
+  // era rail: the seven eras as one strip of links, widths follow the number of months
+  const eraRail = cur => `<nav class="nerail" aria-label="시대 고르기">${liveEras().map(e => { const xs = eraMonths(e.id), k = ERAS.indexOf(e); return `<a href="#news-era-${e.id}" style="flex-grow:${xs.length}"${e.id === cur ? ' aria-current="page"' : ''}><i>${k + 1}시대</i><b>${esc(e.name)}</b><span>${dot(xs[0].id)} ~ ${dot(xs[xs.length - 1].id)} · ${xs.length}장면</span></a>`; }).join('')}</nav>`;
   const ro = (el, fn) => { const o = new ResizeObserver(() => fn()); o.observe(el); cleanup.push(() => o.disconnect()); fn(); };
 
   /* ---------- 3D river of months ---------- */
@@ -159,6 +172,7 @@ window.HGN = (function () {
     app.innerHTML = `<section class="wrap" style="padding-top:28px">
       <div class="nhero"><div><h1>알파고부터 지금까지,<br>한 달에 한 장면</h1><p class="lead" style="color:var(--ink2);margin:14px 0 0;max-width:40em">2016년 3월 바둑판 위의 한 수부터 오늘까지, 매달 가장 굵직한 AI 소식을 하나씩 골라 깊게 들여다봐요. 무슨 일이 있었고, 왜 중요했고, 어떤 흐름 위에 있고, 그래서 우리는 어디로 가야 할지.</p></div>
       <div class="stat"><div><b>${N.length}</b><span>장면</span></div><div><b>${years.length}</b><span>년</span></div><div><b>${ERAS.filter(e => N.some(x => x.era === e.id)).length}</b><span>시대</span></div></div></div>
+      <div class="neraw"><div class="small" id="nerl">시대별로 보기 · 시대를 누르면 그 시대의 질문과 흐름을 한 장에 정리해 보여 줘요</div>${eraRail('')}</div>
       <div class="mapbox" style="margin-top:22px"><div class="mapbar"><div class="seg" role="group" aria-label="보기 방식"><button id="nv3" aria-pressed="true">3D 시간의 강</button><button id="nv2" aria-pressed="false">달력으로 보기</button></div><span class="small" id="nhint">끌어서 시간을 따라가 보세요. 구슬을 누르면 그 달로 가요.</span></div>
         <div class="fig hero3d" id="nriver" style="height:clamp(340px,44vw,480px)"></div>
         <div class="row" id="nrctl" style="margin-top:10px"><button data-p="-12">◀ 1년 전</button><button data-p="12">1년 뒤 ▶</button><button data-z=".85">가까이</button><button data-z="1.18">멀리</button></div>
@@ -178,7 +192,7 @@ window.HGN = (function () {
     let cat = '', q = '';
     const list = () => {
       const k = q.trim().toLowerCase(), f = N.filter(x => (!cat || x.category === cat) && (!k || (x.title + x.headline + (x.what || []).join(' ')).toLowerCase().includes(k)));
-      document.getElementById('neras').innerHTML = ERAS.map(e => { const xs = f.filter(x => x.era === e.id); if (!xs.length) return ''; return `<div class="lvsec"><div class="lvhead"><span class="chip"><i>${ERAS.indexOf(e) + 1}</i>시대</span><h2>${esc(e.name)}</h2><p>${esc(e.q)}</p><p class="small">${xs[0].id.replace('-', '.')} ~ ${xs[xs.length - 1].id.replace('-', '.')} · ${xs.length}장면</p></div>
+      document.getElementById('neras').innerHTML = ERAS.map(e => { const xs = f.filter(x => x.era === e.id); if (!xs.length) return ''; return `<div class="lvsec"><div class="lvhead"><a class="chip" href="#news-era-${e.id}"><i>${ERAS.indexOf(e) + 1}</i>시대</a><h2>${esc(e.name)}</h2><p>${esc(e.q)}</p><p class="small">${xs[0].id.replace('-', '.')} ~ ${xs[xs.length - 1].id.replace('-', '.')} · ${xs.length}장면</p><a class="nemore" href="#news-era-${e.id}">시대 한눈에 보기 →</a></div>
         <div class="lessons">${xs.map(x => `<a class="lc" href="#n-${x.id}">${(window.HGN_ART || {})[x.id] ? `<span class="lcart">${HGN_ART[x.id]()}</span>` : ''}<span class="no">${x.id.replace('-', '.')} · ${esc(CAT[x.category] || x.category || '')}</span><b>${esc(x.title)}</b><span class="small">${esc(x.headline || '')}</span></a>`).join('')}</div></div>`; }).join('') || '<p class="small">찾는 장면이 없어요.</p>';
     };
     document.getElementById('nq').addEventListener('input', e => { q = e.target.value; list(); });
@@ -193,7 +207,7 @@ window.HGN = (function () {
     const back = N.filter(o => o.context && (o.context.links || []).includes(id) && o.id !== id).map(o => o.id);
     const LES = window.HG_LESSON_TITLE || {};
     app.innerHTML = `<div class="wrap" style="padding-top:22px"><article class="nart">
-      <div class="crumb"><a href="#news">LLM News</a><span>›</span><a href="#news">${esc(e.name)}</a><span>›</span><span>${y}년 ${MON(m)}</span></div>
+      <div class="crumb"><a href="#news">LLM News</a><span>›</span><a href="#news-era-${esc(e.id)}">${esc(e.name)}</a><span>›</span><span>${y}년 ${MON(m)}</span></div>
       ${(window.HGN_ART || {})[x.id] ? `<div class="nheadart">${HGN_ART[x.id]()}</div>` : ''}<header class="nhead"><div class="nym"><b>${y}</b><span>${+m}월</span></div><div><h1>${esc(x.title)}</h1><p class="q" style="font-size:20px;color:var(--ink2);margin:10px 0 12px">${esc(x.headline || '')}</p>
         <div class="lmeta"><span class="tag">${esc(CAT[x.category] || x.category || '')}</span><span class="tag">${esc(e.name)}</span>${x.confidence === 'medium' ? '<span class="tag">출처 일부 제한</span>' : ''}${x.date ? `<span class="tag">${esc(x.date)}</span>` : ''}</div></div></header>
       <nav class="depth" aria-label="이 장면의 순서">${[['scene', '장면', '직접 보기'], ['what', '사실', '무슨 일이'], ['why', '인사이트', '왜 중요했나'], ['ctx', '맥락', '흐름 속에서'], ['ahead', '방향', '앞으로']].map((s, k) => `<a href="#n-${id}" data-go="${s[0]}"><b>${k + 1}</b><span>${s[1]}<small>${s[2]}</small></span></a>`).join('')}</nav>
@@ -225,24 +239,95 @@ window.HGN = (function () {
       s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = o; });
   }
 
+  /* ---------- era page ---------- */
+  function era(app, id) {
+    const e = ERAS.find(o => o.id === id), xs = e ? eraMonths(id) : [];
+    if (!xs.length) { location.hash = 'news'; return; }
+    const live = liveEras(), k = live.indexOf(e), pe = live[k - 1], ne = live[k + 1], no = ERAS.indexOf(e) + 1;
+    const a = xs[0], z = xs[xs.length - 1], nf = ne ? eraMonths(ne.id)[0] : null;
+    // representative months = most linked within the whole flow, shown in time order
+    const reps = xs.slice().sort((p, q) => (deg[q.id] || 0) - (deg[p.id] || 0) || p.id.localeCompare(q.id)).slice(0, Math.min(5, xs.length)).sort((p, q) => p.id.localeCompare(q.id));
+    const numOf = x => { const ns = x.numbers || []; return ns.find(n => typeof n.value === 'number') || ns[0]; };
+    const pick = (arr, m) => arr.length <= m ? arr : [...Array(m)].map((_, i) => arr[Math.round(i * (arr.length - 1) / (m - 1))]);
+    const withNum = xs.filter(numOf), few = pick(withNum, 8);
+    const chip = x => { const n = numOf(x); return `<a class="nechip" href="#n-${x.id}"><b>${typeof n.value === 'number' ? fmt(n.value) : esc(n.value)}<small>${esc(n.unit || '')}</small></b><span>${esc(n.label || '')}</span><em>${dot(x.id)} ${esc(x.title)}</em></a>`; };
+    const les = topLessons(xs, 4);
+    app.innerHTML = `<div class="wrap" style="padding-top:22px"><div class="crumb"><a href="#news">LLM News</a><span>›</span><span>${no}시대 · ${esc(e.name)}</span></div>
+      <header class="nehead"><div class="nym"><b>${no}</b><span>시대</span></div><div><p class="small" style="margin:0 0 6px">${dot(a.id)} ~ ${dot(z.id)} · ${xs.length}장면</p><h1>${esc(e.name)}</h1><p class="neq">“${esc(e.q)}”</p></div></header>
+      ${eraRail(id)}
+      <section class="sec" style="margin-top:26px"><div class="nesh"><h2>이 시대의 달들</h2><div class="row"><button data-sc="-1" aria-label="앞쪽 달 보기">◀</button><button data-sc="1" aria-label="뒤쪽 달 보기">▶</button></div></div>
+        <div class="nestrip" id="nestrip" role="list" aria-label="${esc(e.name)}의 달들 (좌우 화살표로 이동)">${xs.map(x => `<a role="listitem" href="#n-${x.id}" data-id="${x.id}"${reps.includes(x) ? ' class="rep"' : ''}>${art(x.id) ? `<span class="neart">${art(x.id)}</span>` : ''}<span class="d">${dot(x.id)}${reps.includes(x) ? ' · 대표' : ''}</span><span class="t">${esc(x.title)}</span></a>`).join('')}</div>
+        <div class="nepv" id="nepv" aria-live="polite"></div></section>
+      <section class="sec"><h2>무엇이 바뀌었나</h2><p class="small" style="margin:-6px 0 14px">다른 달과 가장 많이 이어진 ${reps.length}개 장면의 요약과 인사이트 첫 문장을 시간 순서로 엮었어요.</p>
+        <ol class="nestory">${reps.map(x => `<li><a href="#n-${x.id}"><span class="d">${dot(x.id)}</span><b>${esc(x.headline || x.title)}</b><span>${esc(first(x.insight))}</span></a></li>`).join('')}</ol>
+        <details class="neall"><summary>이 시대 ${xs.length}장면 한 줄씩 모두 보기</summary><ul>${xs.map(x => `<li><a href="#n-${x.id}">${dot(x.id)} ${esc(x.title)}</a> <span class="small">${esc(x.headline || '')}</span></li>`).join('')}</ul></details></section>
+      ${few.length ? `<section class="sec"><h2>숫자로 보는 이 시대</h2><div class="nechips" id="nechips">${few.map(chip).join('')}</div>${withNum.length > few.length ? `<button id="nemorenum" aria-expanded="false" style="margin-top:12px">숫자 ${withNum.length}개 모두 보기</button>` : ''}</section>` : ''}
+      <section class="sec"><h2>${ne ? '이 시대는 어떻게 다음으로 넘어갔나' : '이 시대는 지금도 이어지고 있어요'}</h2><div class="nctx">
+        <div><h3>마지막 장면이 남긴 것 <span class="small">${dot(z.id)}</span></h3><p>${esc((z.context && z.context.after) || z.headline || '')}</p><a href="#n-${z.id}">${esc(z.title)} →</a></div>
+        ${nf ? `<div><h3>다음 시대를 연 배경 <span class="small">${dot(nf.id)}</span></h3><p>${esc((nf.context && nf.context.before) || nf.headline || '')}</p><a href="#n-${nf.id}">${esc(nf.title)} →</a></div>` : `<div><h3>그다음은?</h3><p>아직 끝나지 않은 시대예요. 10년의 줄기를 이어 보면 어디로 향하는지 짐작해 볼 수 있어요.</p><a href="#news-ahead">흐름 종합 보기 →</a></div>`}</div></section>
+      ${les.length ? `<section class="sec"><h2>이 시대와 이어지는 레슨</h2><div class="row">${lessonLinks(les)}</div></section>` : ''}
+      <div class="nprevnext">${pe ? `<a class="next" href="#news-era-${pe.id}"><div><span class="small">← 이전 시대</span><h3 style="margin-top:4px">${esc(pe.name)}</h3></div></a>` : '<a class="next" href="#news"><div><span class="small">← 처음으로</span><h3 style="margin-top:4px">LLM News 전체 흐름</h3></div></a>'}${ne ? `<a class="next" href="#news-era-${ne.id}" style="text-align:right"><div><span class="small">다음 시대 →</span><h3 style="margin-top:4px">${esc(ne.name)}</h3></div></a>` : '<a class="next" href="#news-ahead" style="text-align:right"><div><span class="small">흐름 종합 →</span><h3 style="margin-top:4px">10년의 흐름이 가리키는 방향</h3></div></a>'}</div></div>`;
+    const strip = document.getElementById('nestrip'), pv = document.getElementById('nepv'), items = [...strip.querySelectorAll('a')];
+    const show = sid => { const x = byId[sid]; if (!x) return; items.forEach(o => o.classList.toggle('on', o.dataset.id === sid)); pv.innerHTML = `<span class="small">${dot(x.id)} · ${esc(CAT[x.category] || x.category || '')}</span><b>${esc(x.title)}</b><p>${esc(x.headline || '')}</p><a href="#n-${x.id}">이 달 자세히 보기 →</a>`; };
+    const hov = ev => { const t = ev.target.closest('a[data-id]'); if (t) show(t.dataset.id); };
+    strip.addEventListener('pointerover', hov); strip.addEventListener('focusin', hov);
+    strip.addEventListener('keydown', ev => { const i = items.indexOf(document.activeElement); if (i < 0) return; const j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? items.length - 1 : -2; if (j === -2) return; ev.preventDefault(); const t = items[Math.max(0, Math.min(items.length - 1, j))]; t.focus(); t.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: still() ? 'auto' : 'smooth' }); });
+    app.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => strip.scrollBy({ left: +b.dataset.sc * strip.clientWidth * .8, behavior: still() ? 'auto' : 'smooth' })));
+    show(reps[0].id);
+    const mb = document.getElementById('nemorenum');
+    if (mb) mb.addEventListener('click', () => { const on = mb.getAttribute('aria-expanded') !== 'true'; mb.setAttribute('aria-expanded', on); mb.textContent = on ? '대표 숫자만 보기' : `숫자 ${withNum.length}개 모두 보기`; document.getElementById('nechips').innerHTML = (on ? withNum : few).map(chip).join(''); });
+  }
+
+  /* ---------- ahead page: threads across the timeline ---------- */
   function ahead(app) {
     const A = window.NEWS_AHEAD || { themes: [], directions: {} };
-    const D = A.directions || {};
+    const D = A.directions || {}, TH = A.themes || [];
+    const mi = id => (+id.slice(0, 4)) * 12 + (+id.slice(5) - 1), m0 = mi(N[0].id), span = mi(N[N.length - 1].id) - m0 + 1;
+    const pos = id => ((mi(id) - m0 + .5) / span * 100).toFixed(2);
+    const live = liveEras();
+    const bands = 'linear-gradient(90deg,' + live.map((e, k) => { const xs = eraMonths(e.id), c = k % 2 ? 'transparent' : 'color-mix(in srgb,var(--ink) 5%,transparent)', l = ((mi(xs[0].id) - m0) / span * 100).toFixed(2), r = ((mi(xs[xs.length - 1].id) - m0 + 1) / span * 100).toFixed(2); return `${c} ${l}%,${c} ${r}%`; }).join(',') + ')';
+    const years = [...new Set(N.map(x => x.id.slice(0, 4)))];
+    const ev = t => (t.evidence || []).filter(e => byId[e]).sort();
+    const short = t => String(t.title || '').split(/[:：]/)[0].trim();
+    const tagged = s => { const m = String(s).match(/^(전망|제안)\s*[:：]\s*/); return m ? `<span class="tag nedir${m[1] === '전망' ? ' f' : ''}">${m[1]}</span> ${esc(s.slice(m[0].length))}` : esc(s); };
+    const allEv = [...new Set(TH.flatMap(ev))], les = topLessons(allEv.map(e => byId[e]), 6);
     app.innerHTML = `<div class="wrap" style="padding-top:28px"><div class="crumb"><a href="#news">LLM News</a><span>›</span><span>흐름 종합</span></div>
-      <h1 style="margin-top:12px">10년의 흐름이 가리키는 방향</h1><p class="lead" style="color:var(--ink2);max-width:42em;margin:12px 0 24px">${N.length}개 장면을 이어 보면 몇 가닥의 긴 줄기가 보여요. 줄기마다 증거가 된 달을 눌러 확인해 보세요. 마지막의 방향은 사실이 아니라 <b>전망과 제안</b>이에요.</p>
-      <div class="nthemes">${(A.themes || []).map((t, k) => `<section class="nth"><span class="no">줄기 ${k + 1}</span><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p><div class="row">${(t.evidence || []).filter(e => byId[e]).map(e => `<a class="btn" href="#n-${e}">${e.replace('-', '.')} ${esc(byId[e].title)}</a>`).join('')}</div></section>`).join('')}</div>
-      <h2 style="margin:34px 0 14px">그래서 어디로 가야 할까 (전망·제안)</h2>
-      <div class="nctx three">${[['students', '학생에게'], ['researchers', '연구자에게'], ['society', '사회에게']].map(([k, h]) => `<div><h3>${h}</h3><ol>${(D[k] || []).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div>
-      ${(A.sources || []).length ? `<h2 style="margin:30px 0 10px">출처</h2><ol class="nsrc">${A.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a> <span class="small">${esc(s.publisher || '')}</span></li>`).join('')}</ol>` : ''}
+      <h1 style="margin-top:12px">10년의 흐름이 가리키는 방향</h1><p class="lead" style="color:var(--ink2);max-width:42em;margin:12px 0 22px">${N.length}개 장면을 이어 보면 ${TH.length}가닥의 긴 줄기가 보여요. 아래 그림에서 줄기마다 증거가 된 달이 점으로 찍혀 있어요. 점을 누르면 그 달로 가요.</p>
+      <section class="nlwrap" aria-label="줄기 그림"><div class="nlanes" id="nlanes">
+        <div class="nlrow nlaxis" aria-hidden="true"><span class="small">시간 →</span><div class="nltrack" style="background:${bands}">${live.map(e => { const xs = eraMonths(e.id), c = ((mi(xs[0].id) + mi(xs[xs.length - 1].id) + 1) / 2 - m0) / span * 100; return `<span class="nlera" style="left:${c.toFixed(2)}%" title="${esc(e.name)}">${ERAS.indexOf(e) + 1}</span>`; }).join('')}${years.map((y, i) => `<span class="nlyr${i % 2 ? ' odd' : ''}" style="left:${((Math.max(m0, +y * 12) - m0) / span * 100).toFixed(2)}%">${y}</span>`).join('')}</div></div>
+        ${TH.map((t, k) => { const es = ev(t); const l = es.length ? pos(es[0]) : 0, r = es.length ? pos(es[es.length - 1]) : 0; return `<div class="nlrow nlane" data-k="${k}"><button class="nllab" data-k="${k}" aria-pressed="false" aria-describedby="nlpv"><i>${k + 1}</i><span>${esc(short(t))}</span></button><div class="nltrack" style="background:${bands}"><i class="nlspan" style="left:${l}%;width:${(r - l).toFixed(2)}%"></i>${es.map((e, i) => `<a class="nldot${i % 2 && pos(e) - pos(es[i - 1]) < 2.2 ? ' lift' : ''}" href="#n-${e}" data-id="${e}" style="left:${pos(e)}%" aria-label="줄기 ${k + 1} 증거: ${dot(e)} ${esc(byId[e].title)}"></a>`).join('')}</div></div>`; }).join('')}
+      </div><div class="nlpv" id="nlpv" aria-live="polite"></div>
+      <p class="small" style="margin-top:8px">세로 띠는 시대(1~${live.length})예요. 줄기 이름을 누르면 그 줄기를 고정해 볼 수 있어요. 키보드: Tab으로 줄기와 점을 차례로 옮겨 다녀요.</p></section>
+      <h2 style="margin:34px 0 14px">줄기 자세히</h2>
+      <div class="nthemes">${TH.map((t, k) => `<section class="nth" id="nth-${k}" tabindex="-1"><span class="no">줄기 ${k + 1}</span><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p><div class="row">${ev(t).map(e => `<a class="btn" href="#n-${e}">${dot(e)} ${esc(byId[e].title)}</a>`).join('')}</div></section>`).join('')}</div>
+      <section class="nedirs"><div class="nedirh"><span class="tag nedir f">전망·제안</span><h2>그래서 어디로 가야 할까</h2></div><p class="small" style="margin:6px 0 14px">여기부터는 사실이 아니라, 위의 줄기에서 끌어낸 <b>전망</b>(앞으로 이럴 것이다)과 <b>제안</b>(이렇게 해 보자)이에요.</p>
+      <div class="nctx three">${[['students', '학생에게'], ['researchers', '연구자에게'], ['society', '사회에게']].map(([k, h]) => `<div><h3>${h}</h3><ol>${(D[k] || []).map(t => `<li>${tagged(t)}</li>`).join('')}</ol></div>`).join('')}</div></section>
+      <div class="next necta"><div><span class="small">이제 직접 해 볼 차례</span><h3 style="margin-top:4px">10년의 원리를 한 걸음씩 손으로 익혀 보세요</h3>${les.length ? `<p class="small" style="margin:8px 0 10px">이 줄기들과 가장 많이 이어진 레슨</p><div class="row">${lessonLinks(les)}</div>` : ''}</div><a class="btn pri" href="#map">학습 노선도 보기 →</a></div>
+      ${(A.sources || []).length ? `<h2 style="margin:10px 0 10px">출처</h2><ol class="nsrc">${A.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a> <span class="small">${esc(s.publisher || '')}</span></li>`).join('')}</ol>` : ''}
       <div style="height:60px"></div></div>`;
+    const wrapEl = app.querySelector('.nlwrap'), box = document.getElementById('nlanes'), pv = document.getElementById('nlpv'), lanes = [...box.querySelectorAll('.nlane')];
+    let pin = -1, cur = -2, shown = '';
+    const hint = '줄기에 마우스를 올리거나 Tab으로 옮겨 보세요. 점을 누르면 그 달로 가요.';
+    const setLane = k => { if (k === cur) return; cur = k; box.classList.toggle('dim', k >= 0); lanes.forEach((l, i) => l.classList.toggle('on', i === k)); };
+    const laneInfo = k => { if (shown === 'l' + k) return; shown = 'l' + k; const t = TH[k]; pv.innerHTML = `<span class="small">줄기 ${k + 1} · 증거 ${ev(t).length}개 달</span><b>${esc(t.title)}</b><p>${esc(first(t.summary))}</p><button data-more="${k}">줄기 자세히 보기 ↓</button>`; };
+    const dotInfo = (id, k) => { if (shown === 'd' + k + id) return; shown = 'd' + k + id; const x = byId[id]; pv.innerHTML = `<span class="small">줄기 ${k + 1} · ${dot(id)} · ${esc(eraOf(x.era).name)}</span><b>${esc(x.title)}</b><p>${esc(x.headline || '')}</p><a href="#n-${id}">이 달 보기 →</a>`; };
+    const rest = () => { setLane(pin); if (pin >= 0) laneInfo(pin); else { shown = ''; pv.innerHTML = `<p class="small" style="margin:0">${hint}</p>`; } };
+    const enter = ev => { const ln = ev.target.closest('.nlane'); if (!ln) return; const k = +ln.dataset.k, d = ev.target.closest('.nldot'); setLane(k); if (d) dotInfo(d.dataset.id, k); else laneInfo(k); };
+    box.addEventListener('pointerover', enter); box.addEventListener('focusin', enter);
+    wrapEl.addEventListener('pointerleave', () => { if (!wrapEl.contains(document.activeElement)) rest(); });
+    wrapEl.addEventListener('focusout', ev => { if (!wrapEl.contains(ev.relatedTarget)) rest(); });
+    box.querySelectorAll('.nllab').forEach(b => b.addEventListener('click', () => { const k = +b.dataset.k; pin = pin === k ? -1 : k; box.querySelectorAll('.nllab').forEach(o => o.setAttribute('aria-pressed', +o.dataset.k === pin)); cur = -2; setLane(pin >= 0 ? pin : k); laneInfo(k); }));
+    pv.addEventListener('click', ev => { const b = ev.target.closest('[data-more]'); if (!b) return; const s = document.getElementById('nth-' + b.dataset.more); s.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' }); s.focus({ preventScroll: true }); });
+    rest();
   }
 
   function route(h, app) {
     cleanup.forEach(f => { try { f(); } catch (e) { } }); cleanup = []; load();
     if (!N.length) { app.innerHTML = '<section class="wrap" style="padding:40px 0"><h1>LLM News</h1><p class="lead" style="color:var(--ink2)">장면을 준비하고 있어요. 곧 열려요.</p></section>'; return; }
     if (h === 'news-ahead') return ahead(app);
+    if (/^news-era-[a-z0-9-]+$/.test(h)) return era(app, h.slice(9));
     if (/^n-\d{4}-\d{2}$/.test(h)) return month(app, h.slice(2));
     overview(app);
   }
-  return { route, test: h => /^(news|news-ahead|n-\d{4}-\d{2})$/.test(h) };
+  return { route, test: h => /^(news|news-ahead|news-era-[a-z0-9-]+|n-\d{4}-\d{2})$/.test(h) };
 })();
